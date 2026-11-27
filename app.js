@@ -113,7 +113,7 @@ $("confirmDelete").addEventListener("click",async()=>{
   finally{$("confirmDelete").disabled=false;}
 });
 $("deleteDialog").addEventListener("click",e=>{if(e.target===$("deleteDialog"))closeDeleteDialog();});
-$("syncBtn").onclick=()=>load().catch(e=>alert(e.message));
+
 $("examDate").value=new Date().toISOString().slice(0,10);
 function resetEdit(){editId=null; $("saveResult").textContent="＋ Save result"; $("cancelEdit").hidden=true;}
 function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=id;for(const [k,v] of Object.entries({subject:m.subject,examName:m.exam_name,examDate:m.exam_date,marks:m.marks,maxMarks:m.max_marks}))$(k).value=v;$("saveResult").textContent="Save changes";$("cancelEdit").hidden=false;$("markForm").scrollIntoView({behavior:"smooth"});}
