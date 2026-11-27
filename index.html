@@ -1,1 +1,71 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A/L Private Progress</title><link rel="stylesheet" href="style.css"><main><h1>A/L Academic Progress</h1><p id="status" role="status"></p><section id="login"><h2>Student login</h2><form id="signin"><input id="email" type="email" placeholder="Email" required autocomplete="username"><input id="password" type="password" placeholder="Password" required autocomplete="current-password"><button>Sign in</button><button type="button" id="register">Create account</button></form></section><div id="dashboard" hidden><header><h2 id="student"></h2><button id="copylink">Copy private dashboard link</button><button id="logout">Logout</button></header><section><h2 id="stats"></h2><div class="chart"><canvas id="chart"></canvas></div></section><section><h2>Add / edit marks</h2><form id="entry"><select id="subject"><option>Combined Maths</option><option>Physics</option><option>ICT</option><option>Chemistry</option></select><input id="exam" placeholder="Exam name" maxlength="150" required><input id="date" type="date" required><input id="marks" type="number" min="0" step="any" placeholder="Marks" required><input id="max" type="number" min="0.01" step="any" value="100" required><button>Save marks</button><button type="button" id="cancel">Cancel edit</button></form></section><section><h2>Recorded tests</h2><div id="rows"></div></section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js"></script><script src="app.js?v=22"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My A/L Marks — Analytics</title>
+  <link rel="stylesheet" href="style.css?v=23">
+</head>
+<body><section id="authPanel" class="glass" style="max-width:480px;margin:60px auto;padding:24px"><h1>My A/L Marks</h1><p>Private academic dashboard</p><form id="authForm"><label>Email<input id="authEmail" type="email" required autocomplete="username"></label><label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></label><button class="primary">Sign in</button><button class="ghost" type="button" id="registerAccount">Create account</button></form><p id="authStatus" role="status"></p></section>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <dialog id="subjectSetup" class="glass" aria-labelledby="setupTitle"><div class="setup-kicker">SUBJECT SETUP</div><h2 id="setupTitle">A/L 2027</h2><p class="setup-intro">Choose your third subject</p><p class="setup-fixed">Combined Mathematics + Physics</p><form id="subjectSetupForm"><label class="subject-choice"><input type="radio" name="third" value="ICT" required><span><strong>ICT</strong></span></label><label class="subject-choice"><input type="radio" name="third" value="Chemistry" required><span><strong>Chemistry</strong></span></label><button class="primary" type="submit">Continue</button><button class="ghost" type="button" id="cancelSubjectSetup" hidden>Cancel</button><p id="subjectSetupError" role="status"></p></form></dialog><main class="shell" id="mainShell" hidden>
+    <div class="startup-row"><nav id="classLinks" aria-label="Class websites"></nav></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">M</div><div><div class="eyebrow">PERSONAL ACADEMIC ANALYTICS</div><h1>My A/L Marks</h1></div></div>
+      <div class="top-actions"><button class="ghost" id="subjectSettings">Subject settings</button><span class="status"><i></i> PRIVATE CLOUD</span><button class="ghost achievement-nav" id="openAchievements">🏆 Achievements</button><button class="ghost report-nav" id="openReport">📄 Report</button><button class="ghost" id="paperOpen">📚 Past Papers</button><button class="ghost" id="notificationOpen" aria-label="Notifications">🔔 <span id="notificationCount" hidden>0</span></button><button class="ghost" id="syncBtn">↻ Refresh</button></div>
+    <button class="ghost" id="copyAccount">Copy private link</button><button class="ghost" id="logoutAccount">Logout</button></header>
+
+    <div id="dashboardView">
+    <section class="intro">
+      <div><div class="eyebrow">YOUR PROGRESS, CLEARLY</div><h2>Small steps.<br><span>Visible progress.</span></h2><p>Track every test across your three A/L subjects.</p></div>
+      <div class="exam-countdown glass"><div class="intro-mark">A/L <b>2027</b></div><div class="eyebrow">COUNTDOWN · 01 AUGUST 2027</div><div class="countdown-grid"><div><strong id="cd-days">00</strong><small>DAYS</small></div><div><strong id="cd-hours">00</strong><small>HOURS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTES</small></div><div><strong id="cd-seconds">00</strong><small>SECONDS</small></div></div></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="glass stat-card"><div class="stat-label">OVERALL AVERAGE</div><div class="stat-value" id="overall">—<small>%</small></div><div class="stat-foot">Across all recorded tests</div></article>
+      <article class="glass stat-card"><div class="stat-label">TESTS RECORDED</div><div class="stat-value" id="testCount">0</div><div class="stat-foot">All subjects combined</div></article>
+      <article class="glass stat-card"><div class="stat-label">BEST SUBJECT</div><div class="stat-value best" id="bestSubject">—</div><div class="stat-foot" id="bestFoot">Add your first marks</div></article>
+    </section>
+
+    <section class="glass extra-panel"><div class="panel-head"><h3>Performance analysis</h3><button class="ghost" id="exportReport">Export PDF</button></div><div class="stats-grid"><div><div class="stat-label">HIGHEST MARK</div><div class="stat-value" id="highest">—</div></div><div><div class="stat-label">RECENT IMPROVEMENT</div><div class="stat-value" id="improvement">—</div></div><div><div class="stat-label">CLOUD STORAGE</div><p id="backupStatus">Checking…</p></div></div></section>
+<section class="glass extra-panel"><h3>Target marks · 90%</h3><div id="targets" class="target-grid"></div></section>
+
+<section class="glass chart-panel">
+      <div class="panel-head"><div><div class="eyebrow">PERFORMANCE OVER TIME</div><h3>Subject progress</h3><p class="muted">Your percentage score in each test</p></div>
+        <label>Subject filter<select id="subjectFilter"><option>All subjects</option><option>Combined Maths</option><option>Physics</option><option>ICT</option></select></label><div class="legend"><span><i class="dot cyan"></i> Maths</span><span><i class="dot violet"></i> Physics</span><span><i class="dot pink"></i> <span id="thirdLegend">ICT</span></span></div>
+      </div>
+      <div class="chart-wrap"><canvas id="progressChart"></canvas><div class="empty" id="emptyState">Your graph will appear here<br><small>Add your first test result below.</small></div></div>
+    </section>
+
+    <section class="subject-grid" id="subjectCards">
+      <article class="glass subject-card maths"><div class="subject-top"><span>01 / COMBINED MATHS</span><b>∿</b></div><div class="subject-score" id="mathsAvg">—<small>%</small></div><div class="bar"><i id="mathsBar"></i></div><div class="subject-foot" id="mathsCount">No tests yet</div></article>
+      <article class="glass subject-card physics"><div class="subject-top"><span>02 / PHYSICS</span><b>◈</b></div><div class="subject-score" id="physicsAvg">—<small>%</small></div><div class="bar"><i id="physicsBar"></i></div><div class="subject-foot" id="physicsCount">No tests yet</div></article>
+      <article class="glass subject-card ict"><div class="subject-top"><span>03 / <span id="thirdSubjectLabel">ICT</span></span><b>⌘</b></div><div class="subject-score" id="ictAvg">—<small>%</small></div><div class="bar"><i id="ictBar"></i></div><div class="subject-foot" id="ictCount">No tests yet</div></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="glass form-panel">
+        <div class="eyebrow">UPDATE YOUR RECORD</div><h3>Add test result</h3>
+        <form id="markForm">
+          <label>Subject<select id="subject" required><option>Combined Maths</option><option>Physics</option><option>ICT</option></select></label>
+          <label>Test name<input id="examName" maxlength="80" placeholder="e.g. Monthly Test 01" required></label>
+          <div class="form-row"><label>Date<input id="examDate" type="date" required></label><label>Marks<input id="marks" type="number" min="0" step="0.5" placeholder="72" required></label></div>
+          <label>Maximum marks<input id="maxMarks" type="number" min="1" step="0.5" value="100" required></label>
+          <button class="primary" id="saveResult" type="submit">＋ Save result</button><button class="ghost" id="cancelEdit" type="button" hidden>Cancel edit</button>
+          <p class="form-message" id="formMessage"></p>
+        </form>
+      </section>
+      <section class="glass history-panel">
+        <div class="history-head"><div><div class="eyebrow">YOUR RECORDS</div><h3>Recent tests</h3></div><span class="record-count" id="recordCount">0 RECORDS</span></div>
+        <div class="records" id="records"><div class="empty-records">No results yet. Your saved tests will show here.</div></div>
+      </section>
+    </section>
+    </div>
+    <section id="achievementView" hidden class="glass extra-panel"><div class="panel-head"><h3>🏆 Achievements <span id="achievementCount"></span></h3><button class="ghost" id="backDashboard">← Dashboard</button></div><p id="achievementSummary" aria-live="polite"></p><div class="target-track"><i id="achievementProgress" style="background:#eabf55;width:0%"></i></div><div id="achievements" class="achievement-grid"></div></section>
+    <section id="reportView" hidden class="glass extra-panel"><div class="panel-head"><h3>Performance Report</h3><button class="ghost" id="reportBack">← Dashboard</button></div><label>Subjects<select id="reportSubject"><option value="all">All Subjects</option><option>Combined Maths</option><option>Physics</option><option>ICT</option></select></label><button class="primary" id="downloadReport">Download PDF</button><p id="reportStatus" role="status"></p></section><div class="feedback-toast" id="feedbackToast" role="status" aria-live="polite"><div class="toast-emoji" id="toastEmoji">🎉</div><div><strong id="toastTitle">Saved!</strong><p id="toastMessage">Your result has been saved.</p></div><button class="toast-close" type="button" onclick="document.getElementById('feedbackToast').classList.remove('show')" aria-label="Close">×</button></div>
+    <div class="delete-dialog" id="deleteDialog" aria-hidden="true"><div class="delete-dialog-card"><div class="dialog-icon">🗑️</div><h3>Delete this result?</h3><p>This record will be removed from your private cloud database.</p><div class="dialog-actions"><button type="button" class="ghost" id="cancelDelete">Keep it</button><button type="button" class="danger" id="confirmDelete">Delete result</button></div></div></div>
+    <footer>PRIVATE ONLINE TRACKER <span>•</span> Saved in your account</footer>
+  </main>
+  
+
+
+<dialog id="paperDialog" class="glass"><h3>📚 Past Papers</h3><div id="paperContent"></div><p id="paperError" role="status"></p><button class="ghost" id="paperClose">Close</button></dialog><dialog id="notificationDialog" class="glass"><h3>🔔 Notifications</h3><button class="ghost" id="noticeRead">Mark all as read</button> <button class="ghost" id="noticeClear">Clear all</button><div id="noticeList"></div><button class="ghost" id="noticeClose">Close</button></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js"></script><script src="cloud.js?v=23"></script></body></html>

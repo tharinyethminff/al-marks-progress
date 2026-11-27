@@ -1,12 +1,155 @@
-'use strict';
-const $=id=>document.getElementById(id), cfg=window.PUBLIC_CONFIG||{};
-const status=t=>{$('status').textContent=t};
-let db, chart, editing=null, active=null, generation=0;
-const colors={'Combined Maths':'#5ce1e6',Physics:'#a78bfa',ICT:'#fb83bd',Chemistry:'#fbbf24'};
-const pct=r=>100*Number(r.marks)/Number(r.max_marks);
-function reset(){editing=null;$('entry').reset();$('date').value=new Date().toLocaleDateString('en-CA');}
-function clear(){active=null;generation++;editing=null;$('dashboard').hidden=true;$('login').hidden=false;$('rows').replaceChildren();$('stats').textContent='';$('student').textContent='';reset();if(chart){chart.destroy();chart=null;}}
-async function load(){const g=generation;const {data,error}=await db.from('private_marks_v22').select('*').eq('user_id',active).order('exam_date').order('id');if(g!==generation)return;if(error)throw error;const rows=data||[];$('stats').textContent=rows.length?`Average ${(rows.reduce((a,r)=>a+pct(r),0)/rows.length).toFixed(1)}% · ${rows.length} tests`:'No tests yet';$('rows').replaceChildren();for(const r of rows){const div=document.createElement('div');div.className='record';const label=document.createElement('span');label.textContent=`${r.exam_date} · ${r.subject} · ${r.exam_name} · ${r.marks}/${r.max_marks}`;const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editing=r.id;for(const [k,v] of Object.entries({subject:r.subject,exam:r.exam_name,date:r.exam_date,marks:r.marks,max:r.max_marks}))$(k).value=v;};const del=document.createElement('button');del.textContent='Delete';del.onclick=()=>run(async()=>{if(!confirm('Delete this test?'))return;const {error}=await db.from('private_marks_v22').delete().eq('id',r.id);if(error)throw error;await load();});div.append(label,edit,del);$('rows').append(div);}if(chart)chart.destroy();const labels=rows.map(r=>r.exam_date+' · '+r.exam_name);chart=new Chart($('chart'),{type:'line',data:{labels,datasets:Object.keys(colors).filter(s=>rows.some(r=>r.subject===s)).map(s=>({label:s,borderColor:colors[s],pointBackgroundColor:colors[s],pointRadius:5,borderWidth:3,tension:.3,spanGaps:true,data:rows.map(r=>r.subject===s?pct(r):null)}))},options:{responsive:true,maintainAspectRatio:false,scales:{y:{min:0,max:100,ticks:{color:'#b7c1df',callback:v=>v+'%'},grid:{color:'#ffffff15'}},x:{ticks:{color:'#b7c1df'},grid:{color:'#ffffff0a'}}},plugins:{legend:{labels:{color:'#edf0ff'}}}},plugins:[{id:'glow',beforeDatasetDraw(c,a){c.ctx.save();c.ctx.shadowBlur=12;c.ctx.shadowColor=a.meta.dataset.options.borderColor;},afterDatasetDraw(c){c.ctx.restore();}}]});}
-async function run(fn){try{status('');await fn();}catch(e){status(e.message||'Request failed');}}
-async function openAccount(){clear();const g=generation;const {data:{user},error}=await db.auth.getUser();if(g!==generation)return;if(error||!user)return;const requested=new URLSearchParams(location.search).get('student');if(requested&&requested!==user.id){throw Error('This link belongs to another account. Open the main website to sign in to your own dashboard.');}active=user.id;$('student').textContent='My private dashboard';$('login').hidden=true;$('dashboard').hidden=false;await load();}
-if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY){status('Missing public configuration.');}else{db=supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);$('signin').onsubmit=e=>{e.preventDefault();run(async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('password').value='';if(error)throw error;await openAccount();});};$('register').onclick=()=>run(async()=>{if(!$('signin').reportValidity())return;if($('password').value.length<8)throw Error('Use at least 8 characters.');const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:location.origin+location.pathname}});$('password').value='';if(error)throw error;if(data.session)await openAccount();else status('Check your email for a confirmation link, then sign in.');});$('copylink').onclick=()=>run(async()=>{if(!active)return;const u=new URL(location.origin+location.pathname);u.searchParams.set('student',active);await navigator.clipboard.writeText(u.href);status('Private dashboard link copied. Login is still required.');});$('logout').onclick=()=>run(async()=>{clear();const {error}=await db.auth.signOut();if(error)throw error;});$('cancel').onclick=reset;$('entry').onsubmit=e=>{e.preventDefault();run(async()=>{if(!active)return;const r={subject:$('subject').value,exam_name:$('exam').value.trim(),exam_date:$('date').value,marks:Number($('marks').value),max_marks:Number($('max').value)};if(!r.exam_name||r.marks>r.max_marks)throw Error('Check exam name and marks.');const q=db.from('private_marks_v22');const {error}=await(editing?q.update(r).eq('id',editing):q.insert(r));if(error)throw error;reset();await load();});};db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')clear();});run(openAccount);}
+const subjects = ["Combined Maths", "Physics", "ICT"];
+const colors = { "Combined Maths": "#5ce1e6", "Physics": "#a78bfa", "ICT": "#fb83bd", "Chemistry": "#fb83bd" };
+let chart; let milestoneDates={};
+let allMarks=[]; let editId=null;
+let pendingDeleteId = null;
+const $ = id => document.getElementById(id);
+const pct = m => m.max_marks ? (m.marks / m.max_marks) * 100 : 0;
+const fmt = n => `${n.toFixed(1).replace(/\.0$/, "")}%`;
+
+async function request(url, options={}) {
+  const r = await fetch(url, { headers: { "Content-Type": "application/json" }, ...options });
+  if (!(r.headers.get("content-type") || "").includes("application/json")) throw new Error("Wrong or outdated server response (HTTP " + r.status + "). Close the tracker and run START.bat from the updated folder.");
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+async function load() {
+  const marks = await request("/api/marks");
+  allMarks=marks; try{milestoneDates=Object.fromEntries((await request("/api/milestones")).map(x=>[x.name,x.unlocked_at]));}catch(e){console.error(e);} render(marks); renderExtras(marks); refreshBackup();
+}
+function comparisonFor(mark, marks) {
+  const earlier = marks.filter(m => m.subject === mark.subject && m.id !== mark.id)
+    .sort((a,b) => (a.exam_date + a.exam_name).localeCompare(b.exam_date + b.exam_name));
+  const previous = earlier.filter(m => (m.exam_date + m.exam_name) <= (mark.exam_date + mark.exam_name)).at(-1);
+  if (!previous) return { emoji: "🌱", label: "First result", kind: "first", delta: null };
+  const delta = pct(mark) - pct(previous);
+  if (delta > 0.05) return { emoji: "🎉", label: `Up ${delta.toFixed(1)}%`, kind: "up", delta };
+  if (delta < -0.05) {
+    const drop = Math.abs(delta);
+    if (drop < 5) return { emoji: "😕", label: `Down ${drop.toFixed(1)}%`, kind: "small-drop", delta };
+    if (drop < 10) return { emoji: "😟", label: `Down ${drop.toFixed(1)}%`, kind: "medium-drop", delta };
+    if (drop < 20) return { emoji: "😢", label: `Down ${drop.toFixed(1)}%`, kind: "large-drop", delta };
+    return { emoji: "😭", label: `Down ${drop.toFixed(1)}%`, kind: "big-drop", delta };
+  }
+  return { emoji: "🙂", label: "Steady", kind: "same", delta: 0 };
+}
+function showToast(emoji, title, message, kind="up") {
+  window.pushNotice?.(emoji,title,message);
+  const toast = $("feedbackToast"); toast.className = `feedback-toast show ${kind}`;
+  $("toastEmoji").textContent = emoji; $("toastTitle").textContent = title; $("toastMessage").textContent = message;
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove("show"), 5200);
+}
+function render(marks) {
+  const avg = arr => arr.length ? arr.reduce((s,m)=>s+pct(m),0)/arr.length : null;
+  const overall = avg(marks);
+  $("overall").innerHTML = overall === null ? '—<small>%</small>' : `${fmt(overall).replace('%','')}<small>%</small>`;
+  $("testCount").textContent = marks.length;
+  const subjectAvgs = subjects.map(s => ({s, a:avg(marks.filter(m=>m.subject===s)), count:marks.filter(m=>m.subject===s).length}));
+  const ranked = subjectAvgs.filter(x=>x.a!==null).sort((a,b)=>b.a-a.a);
+  $("bestSubject").textContent = ranked.length ? ranked[0].s : "—";
+  $("bestFoot").textContent = ranked.length ? `${fmt(ranked[0].a)} average` : "Add your first marks";
+  const ids = { "Combined Maths":"maths", "Physics":"physics", "ICT":"ict", "Chemistry":"ict" };
+  subjectAvgs.forEach(x=>{
+    const id=ids[x.s]; $(id+"Avg").innerHTML=x.a===null?'—<small>%</small>':`${fmt(x.a).replace('%','')}<small>%</small>`;
+    $(id+"Bar").style.width=(x.a||0)+"%";
+    $(id+"Count").textContent=x.count?`${x.count} test${x.count===1?'':'s'} recorded`:"No tests yet";
+  });
+  const filtered=marks.filter(m=>$("subjectFilter").value==="All subjects"||m.subject===$("subjectFilter").value);
+  $("recordCount").textContent=`${filtered.length} RECORD${filtered.length===1?'':'S'}`;
+  $("records").innerHTML = filtered.slice().reverse().map(m=>{
+    const mood = comparisonFor(m, marks);
+    return `<div class="record"><div><div class="record-name">${escapeHtml(m.exam_name)}</div><div class="record-sub">${escapeHtml(m.subject)} · ${m.exam_date}</div><div class="record-mood ${mood.kind}">${mood.emoji} ${escapeHtml(mood.label)}</div></div>
+    <div class="record-score">${fmt(pct(m))}</div><button class="ghost edit" data-id="${escapeHtml(m.id)}">Edit</button><button class="delete" data-id="${escapeHtml(m.id)}" title="Delete record">×</button></div>`;
+  }).join("") || '<div class="empty-records">No results yet. Your saved tests will show here.</div>';
+  $("records").querySelectorAll(".delete").forEach(b=>b.addEventListener("click",()=>openDeleteDialog(b.dataset.id)));
+  $("records").querySelectorAll(".edit").forEach(b=>b.onclick=()=>beginEdit(b.dataset.id));
+  drawChart(filtered);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const neonGraph = {id:"neonGraph",beforeDatasetDraw(chart,args){const c=chart.ctx;c.save();c.shadowColor=chart.data.datasets[args.index].borderColor;c.shadowBlur=12;},afterDatasetDraw(chart){chart.ctx.restore();},afterDatasetsDraw(chart){const c=chart.ctx;const used=[];c.save();c.font="bold 11px system-ui";c.textAlign="center";c.textBaseline="bottom";chart.data.datasets.forEach((d,i)=>{if(!chart.isDatasetVisible(i))return;const points=chart.getDatasetMeta(i).data;points.forEach((p,j)=>{if(d.data[j]==null||p.skip)return;const label=d.data[j]+"%";const w=c.measureText(label).width;let x=Math.max(chart.chartArea.left+w/2,Math.min(chart.chartArea.right-w/2,p.x)),y=p.y-9; if(y<chart.chartArea.top+13)y=p.y+23;const box=[x-w/2-3,y-13,x+w/2+3,y+2];if(used.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]))return;used.push(box);c.fillStyle=d.borderColor;c.strokeStyle="#101827";c.lineWidth=3;c.strokeText(label,x,y);c.fillText(label,x,y);});});c.restore();}};
+function drawChart(marks) {
+  $("emptyState").style.display=marks.length?"none":"grid";
+  const labels=[...new Set(marks.map(m=>m.exam_date+" · "+m.exam_name))];
+  const datasets=subjects.filter(s=>$("subjectFilter").value==="All subjects"||s===$("subjectFilter").value).map(s=>({
+    label:s,data:labels.map(label=>{const m=marks.find(x=>(x.exam_date+" · "+x.exam_name)===label&&x.subject===s);return m?Number(pct(m).toFixed(1)):null;}),
+    borderColor:colors[s],backgroundColor:colors[s]+"18",borderWidth:2.5,tension:.38,spanGaps:true,
+    pointRadius:5,pointHoverRadius:7,pointBackgroundColor:"#11172a",pointBorderColor:colors[s],pointBorderWidth:2,fill:false
+  }));
+  if(chart)chart.destroy();
+  chart=new Chart($("progressChart"),{type:"line",data:{labels,datasets},plugins:[neonGraph],options:{layout:{padding:{top:22,right:12}},
+    responsive:true,maintainAspectRatio:false,animation:{duration:1100,easing:"easeOutQuart"},transitions:{active:{animation:{duration:250}}},interaction:{mode:"index",intersect:false},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:"#171d33",borderColor:"#ffffff20",borderWidth:1,padding:12,titleColor:"#fff",bodyColor:"#d5dcf5",callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}},
+    scales:{x:{grid:{color:"#ffffff0b"},ticks:{color:"#929ab5",maxRotation:0,autoSkip:true,font:{size:9}},border:{display:false}},
+      y:{min:0,max:100,grid:{color:"#ffffff18"},ticks:{color:"#929ab5",callback:v=>v+"%",font:{size:9}},border:{display:false}}}
+  }});
+}
+$("markForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const payload={subject:$("subject").value,exam_name:$("examName").value,exam_date:$("examDate").value,marks:$("marks").value,max_marks:$("maxMarks").value};
+  try {
+    const editing=editId!==null; if(editing) payload.id=editId;
+    const before=await request("/api/marks");
+    const oldBest=Math.max(-1,...before.filter(m=>m.subject===payload.subject).map(pct));
+    const saved=await request("/api/marks",{method:"POST",body:JSON.stringify(payload)});
+    const score=pct(saved), mood=comparisonFor(saved,before), isBest=score>oldBest+0.0001;
+    $("formMessage").textContent="Saved to your private cloud account."; $("examName").value=""; $("marks").value="";
+    resetEdit(); await load();
+    if(editing) showToast("✓","Result updated","Your changes have been saved.","same");
+    else if(isBest) showToast("🏆","New personal best!",`${payload.subject}: ${fmt(score)} — excellent work!`,"best");
+    else if(mood.kind==="up") showToast("🎉","Great improvement!",`${payload.subject}: ${fmt(score)}. Keep building on this progress!`,"up");
+    else if(mood.kind==="same") showToast("🙂","Steady progress","Consistency matters. Keep going!","same");
+    else if(mood.kind.includes("drop")) showToast(mood.emoji,"A little setback","Don't give up! You can do better next time. 💪","down");
+    else showToast("🌱","First result saved","Every journey starts somewhere. Keep going! 💪","same");
+  } catch(err) { $("formMessage").textContent=err.message; }
+});
+function openDeleteDialog(id){pendingDeleteId=id;$("deleteDialog").classList.add("visible");$("deleteDialog").setAttribute("aria-hidden","false");}
+function closeDeleteDialog(){pendingDeleteId=null;$("deleteDialog").classList.remove("visible");$("deleteDialog").setAttribute("aria-hidden","true");}
+$("cancelDelete").addEventListener("click",closeDeleteDialog);
+$("confirmDelete").addEventListener("click",async()=>{
+  if(!pendingDeleteId)return; const id=pendingDeleteId; $("confirmDelete").disabled=true;
+  try{await request("/api/marks/"+id,{method:"DELETE"});closeDeleteDialog();await load();}
+  catch(err){showToast("⚠️","Could not delete",err.message,"down");}
+  finally{$("confirmDelete").disabled=false;}
+});
+$("deleteDialog").addEventListener("click",e=>{if(e.target===$("deleteDialog"))closeDeleteDialog();});
+$("syncBtn").onclick=()=>load().catch(e=>alert(e.message));
+$("examDate").value=new Date().toISOString().slice(0,10);
+function resetEdit(){editId=null; $("saveResult").textContent="＋ Save result"; $("cancelEdit").hidden=true;}
+function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=id;for(const [k,v] of Object.entries({subject:m.subject,examName:m.exam_name,examDate:m.exam_date,marks:m.marks,maxMarks:m.max_marks}))$(k).value=v;$("saveResult").textContent="Save changes";$("cancelEdit").hidden=false;$("markForm").scrollIntoView({behavior:"smooth"});}
+$("cancelEdit").onclick=()=>{resetEdit();$("examName").value="";$("marks").value="";};
+$("subjectFilter").onchange=()=>render(allMarks);
+async function refreshBackup(){try{const b=await request("/api/backup-status");$("backupStatus").textContent=b.last?"Saved: "+new Date(b.last).toLocaleString():"Cloud account storage";}catch(e){$("backupStatus").textContent="Backup status unavailable";}}
+function renderExtras(ms){const groups=subjects.map(s=>ms.filter(m=>m.subject===s));const scores=ms.map(pct);const changes=groups.flatMap(g=>g.slice(1).map((m,i)=>pct(m)-pct(g[i])));const latest=ms.at(-1);const recent=latest?comparisonFor(latest,ms).delta:null;$("highest").textContent=scores.length?fmt(Math.max(...scores)):"—";$("improvement").textContent=recent==null?"—":`${recent>0?"+":""}${recent.toFixed(1)} pp`;$("targets").innerHTML=groups.map((g,i)=>{const a=g.length?g.reduce((sum,m)=>sum+pct(m),0)/g.length:null;return `<div><strong>${subjects[i]}</strong><p>${a===null?"No results":fmt(a)} / 90%</p><div class="target-track"><i style="width:${Math.min(100,(a||0)/90*100)}%;background:${colors[subjects[i]]}"></i></div><small>${a===null?"Add a result":a>=90?"Target reached!":(90-a).toFixed(1)+" percentage points to target"}</small></div>`}).join("");const badges=[["🌱","First Step","Record one test",ms.length>=1],["🔥","Great Improvement","Improve by 10 points",changes.some(x=>x>=10)],["🏆","Personal Best","Improve a previous best",groups.some(g=>g.some((m,i)=>i>0&&pct(m)>Math.max(...g.slice(0,i).map(pct))))],["🥉","Paper Challenger","25 tests",ms.length>=25],["🥈","Paper Master","50 tests",ms.length>=50],["💎","Target Achieved","Score 90%",scores.some(x=>x>=90)],["⭐","75% Club","Score 75%",scores.some(x=>x>=75)],["🌟","90% Club","Three scores of 90%",scores.filter(x=>x>=90).length>=3],["🎯","Triple Target","90% in each subject",groups.every(g=>g.some(m=>pct(m)>=90))],["🌈","Comeback","Improve after a drop",groups.some(g=>g.some((m,i)=>i>=2&&pct(g[i-1])<pct(g[i-2])&&pct(m)>pct(g[i-1])))],["📈","Consistent Progress","Three rising results",groups.some(g=>g.some((m,i)=>i>=2&&pct(m)>pct(g[i-1])&&pct(g[i-1])>pct(g[i-2])))],["🥇","Paper Champion","75 tests",ms.length>=75],["✨","Perfect Score","Score 100%",scores.includes(100)],["🧩","All Subjects","Record every subject",groups.every(g=>g.length)],["🚀","Ten Tests","Record 10 tests",ms.length>=10]];for(const subject of subjects)for(const level of [40,50]){const name=subject+" — "+level+"% Milestone";badges.push([level===40?"🥉":"🥈",name,"Congratulations! Reach "+level+"%",!!milestoneDates[name]||ms.some(m=>m.subject===subject&&pct(m)>=level)]);}renderBadges(badges); }
+let previousBadges=null;
+function renderBadges(badges){
+  const count=badges.filter(b=>b[3]).length;
+  $("achievementCount").textContent=`${count}/${badges.length}`;
+  $("achievementSummary").textContent=`${count} of ${badges.length} achievements unlocked`;
+  $("achievementProgress").style.width=`${count/badges.length*100}%`;
+  let dates={}; try{dates=JSON.parse(localStorage.getItem("alAchievementDates:"+window.trackerUser)||"{}");}catch(e){}
+  Object.assign(dates,milestoneDates);
+  const newly=[];
+  for(const [e,n,d,u] of badges){if(u&&!dates[n]) dates[n]=new Date().toISOString();if(!u)delete dates[n];if(u&&previousBadges&&!previousBadges.has(n))newly.push(n);}
+  try{localStorage.setItem("alAchievementDates:"+window.trackerUser,JSON.stringify(dates));}catch(e){}
+  $("achievements").innerHTML=badges.map(([e,n,d,u])=>`<div class="achievement ${u?"unlocked":"locked"}"><span class="achievement-icon">${u?e:"🔒"}</span><b>${n}</b><small>${d}</small><small>${u?"Unlocked · "+new Date(dates[n]).toLocaleDateString():"Locked"}</small></div>`).join("");
+  previousBadges=new Set(badges.filter(b=>b[3]).map(b=>b[1]));
+  if(newly.length){for(const name of newly)if(!milestoneDates[name])window.pushNotice?.("🏆","Achievement unlocked!",name);const notice=document.createElement("div");notice.className="achievement-celebration";notice.setAttribute("role","status");notice.textContent="🏆 Achievement unlocked: "+newly.join(", ");document.body.append(notice);setTimeout(()=>notice.remove(),6000);}
+}
+function showAchievements(open){$("reportView").hidden=true;$("dashboardView").hidden=open;$("achievementView").hidden=!open;$("openAchievements").setAttribute("aria-pressed",String(open));if(!open&&chart)requestAnimationFrame(()=>chart.resize());window.scrollTo(0,0);}
+$("openAchievements").onclick=()=>showAchievements(true);
+$("backDashboard").onclick=()=>showAchievements(false);
+
+function applySubject(subject){
+ subjects[2]=subject;
+ for(const id of ["subject","subjectFilter","reportSubject"]){const select=$(id);const option=[...select.options].find(o=>["ICT","Chemistry"].includes(o.value));option.textContent=subject;option.value=subject;select.selectedIndex=0;}
+ $("thirdSubjectLabel").textContent=subject;$("thirdLegend").textContent=subject;
+ $("mainShell").hidden=false;
+ window.dispatchEvent(new CustomEvent("tracker-subject",{detail:subject}));
+}
+function openSubjectSetup(current){const d=$("subjectSetup");for(const r of d.querySelectorAll('input[type=radio]'))r.checked=r.value===current;$("cancelSubjectSetup").hidden=!current;d.showModal();}
+$("subjectSettings").onclick=()=>openSubjectSetup(subjects[2]);
+$("cancelSubjectSetup").onclick=()=>$("subjectSetup").close();
+$("subjectSetup").addEventListener("cancel",e=>{if($("mainShell").hidden)e.preventDefault();});
+$("subjectSetupForm").onsubmit=async e=>{e.preventDefault();try{const subject=new FormData(e.target).get("third");await request("/api/subject-choice",{method:"POST",body:JSON.stringify({subject})});location.reload();}catch(err){$("subjectSetupError").textContent=err.message;}};
+(async()=>{try{const {subject}=await request("/api/subject-choice");if(!subject){openSubjectSetup(null);return;}applySubject(subject);await load();}catch(e){alert("Could not load cloud database: "+e.message);}})();
