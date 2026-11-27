@@ -6,7 +6,7 @@ const status=t=>e('authStatus').textContent=t;
 async function run(fn){try{status('');await fn();}catch(err){status(err.message);}}
 function cleanName(v){return typeof v==='string'?v.trim().slice(0,80):'';}
 async function ensureName(user){const name=cleanName(user.user_metadata?.display_name);if(name)return name;const dialog=e('nameSetup');return new Promise(resolve=>{dialog.addEventListener('cancel',ev=>ev.preventDefault());e('nameLogout').onclick=()=>e('logoutAccount').click();e('nameSetupForm').onsubmit=async ev=>{ev.preventDefault();const name=cleanName(e('existingName').value),button=ev.currentTarget.querySelector('[type=submit]');if(!name){e('nameError').textContent='Enter a display name.';return;}button.disabled=true;try{check(await db.auth.updateUser({data:{display_name:name}}));dialog.close();resolve(name);}catch(err){e('nameError').textContent=err.message;}finally{button.disabled=false;}};dialog.showModal();});}
-async function start(){const {data:{user}}=await db.auth.getUser();if(!user)return;if(!user.email_confirmed_at){await db.auth.signOut();status("Please confirm your email before signing in.");return;}if(new URLSearchParams(location.search).has('student'))history.replaceState(null,'',location.pathname+location.hash);uid=user.id;window.trackerUser=uid;e('authPanel').hidden=true;e('studentName').textContent=await ensureName(user);for(const src of ['app.js','report.js','countdown.js','class-links.js','papers.js','notifications.js'])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src+'?v=27';s.onload=resolve;s.onerror=reject;document.body.append(s);});}
+async function start(){const {data:{user}}=await db.auth.getUser();if(!user)return;if(!user.email_confirmed_at){await db.auth.signOut();status("Please confirm your email before signing in.");return;}if(new URLSearchParams(location.search).has('student'))history.replaceState(null,'',location.pathname+location.hash);uid=user.id;window.trackerUser=uid;e('authPanel').hidden=true;e('studentName').textContent=await ensureName(user);for(const src of ['app.js','report.js','countdown.js','class-links.js','papers.js','notifications.js'])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src+'?v=27';s.onload=resolve;s.onerror=reject;document.body.append(s);});startRealtime();}
 let registering=false,busy=false,verificationEmail='';
 const verification=e('verifyDialog');
 function showVerification(email){verificationEmail=email;e('verifyEmail').textContent=email;e('verifyStatus').textContent='';verification.showModal();}
@@ -20,6 +20,24 @@ e('togglePassword').onclick=()=>{const p=e('authPassword'),show=p.type==='passwo
 e('authForm').onsubmit=async ev=>{ev.preventDefault();if(busy)return;busy=true;e('authSubmit').disabled=true;e('registerAccount').disabled=true;await run(async()=>{const credentials={email:e('authEmail').value.trim(),password:e('authPassword').value};if(registering){const name=cleanName(e('authName').value);if(!name)throw Error('Enter a display name.');const d=check(await db.auth.signUp({...credentials,options:{data:{display_name:name},emailRedirectTo:location.origin+location.pathname}}));e('authPassword').value='';if(d.session)location.replace(location.pathname);else showVerification(credentials.email);}else{check(await db.auth.signInWithPassword(credentials));location.replace(location.pathname);}});busy=false;e('authSubmit').disabled=false;e('registerAccount').disabled=false;};
 e('logoutAccount').onclick=async()=>{try{check(await db.auth.signOut());location.replace(location.pathname);}catch(err){alert(err.message);}};
 db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'&&uid){e('mainShell').hidden=true;location.replace(location.pathname);}});
+
+// Subscribe only to the signed-in user's marks. Re-read through existing RLS.
+function startRealtime(){
+ const owner=uid; let timer, running=false, pending=false;
+ const refresh=()=>{if(uid!==owner)return;pending=true;clearTimeout(timer);timer=setTimeout(async()=>{
+ if(running)return;running=true;
+ try{while(pending&&uid===owner){pending=false;if(e('mainShell').hidden)continue;if(typeof load==='function')await load();}}
+ catch(err){console.warn('Live marks refresh failed',err);}finally{running=false;if(pending)refresh();}
+ },250);};
+ const channel=db.channel('marks-live:'+owner).on('postgres_changes',{event:'INSERT',schema:'public',table:'private_marks_v22',filter:'user_id=eq.'+owner},refresh).on('postgres_changes',{event:'UPDATE',schema:'public',table:'private_marks_v22',filter:'user_id=eq.'+owner},refresh).subscribe(status=>{if(status==='SUBSCRIBED')refresh();});
+ // DELETE events cannot be owner-filtered reliably in Postgres Changes.
+ // Private periodic reconciliation handles deletes and missed events without exposing other users' IDs.
+ const poll=setInterval(()=>{if(!document.hidden)refresh();},5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+ window.addEventListener('online',refresh);
+ window.addEventListener('pagehide',()=>{clearInterval(poll);clearTimeout(timer);db.removeChannel(channel);},{once:true});
+}
+
 const original=window.fetch.bind(window);
 const result=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 async function marks(){let out=[];for(let i=0;;i+=500){const rows=check(await db.from('private_marks_v22').select('*').eq('user_id',uid).order('exam_date').order('id').range(i,i+499));out.push(...rows);if(rows.length<500)return out;}}
