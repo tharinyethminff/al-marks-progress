@@ -115,8 +115,8 @@ $("confirmDelete").addEventListener("click",async()=>{
 $("deleteDialog").addEventListener("click",e=>{if(e.target===$("deleteDialog"))closeDeleteDialog();});
 
 $("examDate").value=new Date().toISOString().slice(0,10);
-function resetEdit(){editId=null; $("saveResult").textContent="＋ Save result"; $("cancelEdit").hidden=true;}
-function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=id;for(const [k,v] of Object.entries({subject:m.subject,examName:m.exam_name,examDate:m.exam_date,marks:m.marks,maxMarks:m.max_marks}))$(k).value=v;$("saveResult").textContent="Save changes";$("cancelEdit").hidden=false;$("markForm").scrollIntoView({behavior:"smooth"});}
+function resetEdit(){editId=null; $("maxMarks").value="100"; $("marks").max="100"; $("saveResult").textContent="＋ Save result"; $("cancelEdit").hidden=true;}
+function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=id;for(const [k,v] of Object.entries({subject:m.subject,examName:m.exam_name,examDate:m.exam_date,marks:m.marks,maxMarks:m.max_marks}))$(k).value=v;$("marks").max=String(m.max_marks);$("saveResult").textContent="Save changes";$("cancelEdit").hidden=false;$("markForm").scrollIntoView({behavior:"smooth"});}
 $("cancelEdit").onclick=()=>{resetEdit();$("examName").value="";$("marks").value="";};
 $("subjectFilter").onchange=()=>render(allMarks);
 async function refreshBackup(){try{const b=await request("/api/backup-status");$("backupStatus").textContent=b.last?"Saved: "+new Date(b.last).toLocaleString():"Cloud account storage";}catch(e){$("backupStatus").textContent="Backup status unavailable";}}

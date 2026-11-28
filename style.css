@@ -88,3 +88,7 @@ html,body{overscroll-behavior-y:none;}
 @keyframes creatorPurple{0%,100%{text-shadow:0 0 5px #a78bfa55}50%{text-shadow:0 0 14px #a78bfa99}}
 @keyframes creatorCyan{0%,100%{text-shadow:0 0 4px #67e8f944}50%{text-shadow:0 0 10px #67e8f988}}
 @media(prefers-reduced-motion:reduce){.creator-name,.creator-ai{animation:none}}
+
+#logoutAccount{color:#ff9ca8;border:1px solid #f45b75;background:rgba(180,30,60,.18);box-shadow:0 0 12px rgba(244,91,117,.25)}
+#logoutAccount:hover{background:rgba(180,30,60,.35)}
+#verifyCode{width:100%;text-align:center;letter-spacing:.25em;margin:10px 0}

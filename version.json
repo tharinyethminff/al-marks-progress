@@ -1,22 +1,26 @@
 {
-  "version": 45,
-  "notes": "Creator credits with responsive purple and cyan glow animations.",
+  "version": 46,
+  "notes": "Email OTP verification, persistent sessions, login and logout UI, simplified marks entry.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 20088
+      "bytes": 20280
     },
     {
       "path": "cloud.js",
-      "bytes": 17081
+      "bytes": 17855
     },
     {
-      "path": "updater.js",
-      "bytes": 5495
+      "path": "app.js",
+      "bytes": 16493
     },
     {
       "path": "style.css",
-      "bytes": 28494
+      "bytes": 28752
+    },
+    {
+      "path": "updater.js",
+      "bytes": 5504
     }
   ]
 }
