@@ -1,6 +1,6 @@
 {
-  "version": 38,
-  "notes": "Study Partner popup closes when clicking outside.",
+  "version": 39,
+  "notes": "Automatic update checks every 2 hours; Later postpones reminders for 2 hours.",
   "files": [
     {
       "path": "index.html",
@@ -12,7 +12,7 @@
     },
     {
       "path": "updater.js",
-      "bytes": 4871
+      "bytes": 4765
     }
   ]
 }
