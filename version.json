@@ -1,6 +1,6 @@
 {
-  "version": 50,
-  "notes": "Cumulative update manifest, missed release notes, startup and resume checks.",
+  "version": 51,
+  "notes": "Email OTP password recovery with original login design.",
   "releases": [
     {
       "version": 45,
@@ -25,6 +25,10 @@
     {
       "version": 50,
       "notes": "Cumulative update manifest, missed release notes, startup and resume checks."
+    },
+    {
+      "version": 51,
+      "notes": "Email OTP password recovery with original login design."
     }
   ],
   "files": [
@@ -46,7 +50,7 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 17973
+      "bytes": 20989
     },
     {
       "path": "config.js",
@@ -62,7 +66,7 @@
     },
     {
       "path": "index.html",
-      "bytes": 20319
+      "bytes": 21406
     },
     {
       "path": "manifest.webmanifest",
@@ -82,7 +86,7 @@
     },
     {
       "path": "style.css",
-      "bytes": 29477
+      "bytes": 30039
     },
     {
       "path": "updater.js",
