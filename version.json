@@ -1,10 +1,10 @@
 {
-  "version": 42,
-  "notes": "Responsive PWA layout for phones, tablets and desktop; accessible popups and update panel.",
+  "version": 43,
+  "notes": "Device-aware PWA installation screen and browser fallback.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 15649
+      "bytes": 18930
     },
     {
       "path": "cloud.js",
@@ -12,7 +12,7 @@
     },
     {
       "path": "updater.js",
-      "bytes": 5485
+      "bytes": 5495
     },
     {
       "path": "style.css",
