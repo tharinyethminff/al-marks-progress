@@ -1,6 +1,6 @@
 {
-  "version": 37,
-  "notes": "One-time subject selection. Subject settings removed from dashboard.",
+  "version": 38,
+  "notes": "Study Partner popup closes when clicking outside.",
   "files": [
     {
       "path": "index.html",
@@ -8,7 +8,7 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 14662
+      "bytes": 15213
     },
     {
       "path": "updater.js",
