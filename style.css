@@ -79,3 +79,12 @@ button{transition:transform .18s ease,filter .18s ease,background .18s ease}butt
 
 /* V44: prevent viewport overscroll refresh without disabling normal scrolling. */
 html,body{overscroll-behavior-y:none;}
+
+/* V45: dashboard creator credits */
+.creator-credits{display:grid;gap:10px;text-align:center;padding:24px 12px 12px;margin-top:24px;border-top:1px solid var(--line);letter-spacing:.3px;line-height:1.5;overflow-wrap:anywhere}
+.creator-name{font-size:14px;font-weight:600;color:#c4b5fd;animation:creatorPurple 4s ease-in-out infinite}
+.creator-ai{font-size:12px;color:#67e8f9;animation:creatorCyan 4s ease-in-out infinite}
+.creator-copy{font-size:11px;color:#939bb8}
+@keyframes creatorPurple{0%,100%{text-shadow:0 0 5px #a78bfa55}50%{text-shadow:0 0 14px #a78bfa99}}
+@keyframes creatorCyan{0%,100%{text-shadow:0 0 4px #67e8f944}50%{text-shadow:0 0 10px #67e8f988}}
+@media(prefers-reduced-motion:reduce){.creator-name,.creator-ai{animation:none}}

@@ -1,10 +1,10 @@
 {
-  "version": 44,
-  "notes": "Reduce manual refresh gestures and shortcuts; preserve automatic updates.",
+  "version": 45,
+  "notes": "Creator credits with responsive purple and cyan glow animations.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 19939
+      "bytes": 20088
     },
     {
       "path": "cloud.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "style.css",
-      "bytes": 27748
+      "bytes": 28494
     }
   ]
 }
