@@ -1,10 +1,10 @@
 {
-  "version": 41,
-  "notes": "Direct update with private temporary marks draft recovery; eight-minute checks.",
+  "version": 42,
+  "notes": "Responsive PWA layout for phones, tablets and desktop; accessible popups and update panel.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 15629
+      "bytes": 15649
     },
     {
       "path": "cloud.js",
@@ -12,7 +12,11 @@
     },
     {
       "path": "updater.js",
-      "bytes": 5306
+      "bytes": 5485
+    },
+    {
+      "path": "style.css",
+      "bytes": 27625
     }
   ]
 }
