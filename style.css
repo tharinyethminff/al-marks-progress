@@ -97,3 +97,5 @@ html,body{overscroll-behavior-y:none;}
 #authPanel, #authPanel * {animation:none!important;}
 
 #authPanel #authStatus.login-error{color:#ff4545;text-align:center;font-weight:600;}
+
+.tracker-message{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid #62528d;border-radius:20px;padding:24px;background:#151829;color:#eef0ff;box-shadow:0 20px 70px #0008}.tracker-message::backdrop{background:#080914aa}.tracker-message h3{margin:0 0 12px}.tracker-message p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.tracker-message-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}.tracker-message-actions button{padding:10px 18px;border-radius:10px;cursor:pointer}

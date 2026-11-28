@@ -1,26 +1,38 @@
 {
-  "version": 48,
-  "notes": "Red login failure message; original static design and email verification retained.",
+  "version": 49,
+  "notes": "Replace native app alerts and confirmations with in-app dialogs.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 20280
+      "bytes": 20319
     },
     {
       "path": "cloud.js",
-      "bytes": 17943
+      "bytes": 17973
     },
     {
       "path": "app.js",
-      "bytes": 16493
+      "bytes": 16508
     },
     {
       "path": "style.css",
-      "bytes": 28918
+      "bytes": 29477
     },
     {
       "path": "updater.js",
-      "bytes": 5504
+      "bytes": 5546
+    },
+    {
+      "path": "dialogs.js",
+      "bytes": 1039
+    },
+    {
+      "path": "class-links.js",
+      "bytes": 4426
+    },
+    {
+      "path": "papers.js",
+      "bytes": 9930
     }
   ]
 }

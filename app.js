@@ -152,4 +152,4 @@ $("subjectSettings").onclick=()=>openSubjectSetup(subjects[2]);
 $("cancelSubjectSetup").onclick=()=>$("subjectSetup").close();
 $("subjectSetup").addEventListener("cancel",e=>{if($("mainShell").hidden)e.preventDefault();});
 $("subjectSetupForm").onsubmit=async e=>{e.preventDefault();try{const subject=new FormData(e.target).get("third");await request("/api/subject-choice",{method:"POST",body:JSON.stringify({subject})});location.reload();}catch(err){$("subjectSetupError").textContent=err.message;}};
-(async()=>{try{const {subject}=await request("/api/subject-choice");if(!["ICT","Chemistry"].includes(subject)){openSubjectSetup(null);return;}applySubject(subject);await load();}catch(e){alert("Could not load cloud database: "+e.message);}})();
+(async()=>{try{const {subject}=await request("/api/subject-choice");if(!["ICT","Chemistry"].includes(subject)){openSubjectSetup(null);return;}applySubject(subject);await load();}catch(e){window.trackerNotice("Could not load cloud database: "+e.message);}})();
