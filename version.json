@@ -1,6 +1,6 @@
 {
-  "version": 64,
-  "notes": "Maskable Android icon and hidden scrollbars; existing Windows installer and data unchanged.",
+  "version": 66,
+  "notes": "Compact anchored notifications panel with clickable reminders and accessible icon controls.",
   "releases": [
     {
       "version": 45,
@@ -49,6 +49,10 @@
     {
       "version": 64,
       "notes": "Maskable Android icon and hidden scrollbars; existing Windows installer and data unchanged."
+    },
+    {
+      "version": 66,
+      "notes": "Compact anchored notifications panel with clickable reminders and accessible icon controls."
     }
   ],
   "files": [
@@ -75,7 +79,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "1692c76625dad2c5fe669ef48bcfdbceacb9216ee7db46309283b03158f25f13"
+      "sha256": "3be9d672c6d725a50e6fa45709f715c64f6eb5053487fbab866718cb7ef04f75"
     },
     {
       "path": "config.js",
@@ -94,8 +98,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 24476,
-      "sha256": "ce73262d24c0bf03f3315b7ebba8c8fad46d950695b13b4a73d88f771d8f0105"
+      "bytes": 25330,
+      "sha256": "790435960383691c27174ac5bba54802728575ff9ec14a55b2c323f436704e3f"
     },
     {
       "path": "manifest.webmanifest",
@@ -104,8 +108,8 @@
     },
     {
       "path": "notifications.js",
-      "bytes": 2198,
-      "sha256": "4162546f954d13aa220f42b5ba4807373e18a0d68f94d2f9a7cd511342b30500"
+      "bytes": 2549,
+      "sha256": "9e045a801af737e35a4759b3a9d5e4bdbe3325571a468a09a4bee09bf76aa1e7"
     },
     {
       "path": "papers.js",
@@ -124,18 +128,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 34123,
-      "sha256": "5a71a2b548e4d8034a71d656492e794037035751049a19298ae55c86093d25f8"
+      "bytes": 36003,
+      "sha256": "4daa5118a8053f8e15efec6801632bdebbb2a913913ef2f78930cfc8cc46da45"
     },
     {
       "path": "sw.js",
       "bytes": 1129,
-      "sha256": "6dcf64ff752bd7b3b63b3e8fbe9dd25915d80b2490ff48bb54107d985283b659"
+      "sha256": "307e6605951c1519c92c4c86ff6551b5d86c15efcdfd50b733988dc63fabbe7d"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "818836c1331d8f69539dbe0f8fb7219da1f692e11f10978b01ef3eae832c80d7"
+      "sha256": "e9d7d6b470458bb5f8d162f2a9c084d2837ac500b04c962a039fc47cecff05c2"
     },
     {
       "path": "app-icon-maskable-512.png",
