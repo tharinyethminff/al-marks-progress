@@ -1,6 +1,6 @@
 {
-  "version": 46,
-  "notes": "Email OTP verification, persistent sessions, login and logout UI, simplified marks entry.",
+  "version": 48,
+  "notes": "Red login failure message; original static design and email verification retained.",
   "files": [
     {
       "path": "index.html",
@@ -8,7 +8,7 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 17855
+      "bytes": 17943
     },
     {
       "path": "app.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "style.css",
-      "bytes": 28752
+      "bytes": 28918
     },
     {
       "path": "updater.js",
