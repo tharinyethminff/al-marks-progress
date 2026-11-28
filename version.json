@@ -1,1 +1,18 @@
-{"version": 35, "notes": "Smart update detection and one-click refresh."}
+{
+  "version": 36,
+  "notes": "Advanced update manager with measured file progress and local update history.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 15538
+    },
+    {
+      "path": "cloud.js",
+      "bytes": 14510
+    },
+    {
+      "path": "updater.js",
+      "bytes": 4871
+    }
+  ]
+}
