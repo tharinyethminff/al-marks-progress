@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "A-L Marks Tracker",
+  "version": "0.1.3",
+  "identifier": "lk.markstracker.al2027",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "A/L Marks Tracker",
+        "width": 1100,
+        "height": 750,
+        "minWidth": 360,
+        "minHeight": 400,
+        "decorations": true,
+        "resizable": true,
+        "backgroundColor": "#101424",
+        "center": true,
+        "label": "startup",
+        "url": "index.html",
+        "visible": true
+      },
+      {
+        "title": "A/L Marks Tracker",
+        "url": "https://al-marks-progress.pages.dev/?desktop=1",
+        "width": 1100,
+        "height": 750,
+        "minWidth": 360,
+        "minHeight": 400,
+        "decorations": true,
+        "resizable": true,
+        "backgroundColor": "#101424",
+        "label": "main",
+        "visible": false,
+        "center": true,
+        "create": false
+      }
+    ],
+    "security": {
+      "capabilities": []
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}
