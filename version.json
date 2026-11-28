@@ -1,6 +1,6 @@
 {
-  "version": 51,
-  "notes": "Email OTP password recovery with original login design.",
+  "version": 60,
+  "notes": "Release candidate: account settings, opt-in offline read cache, marks backup/merge, verified downloads and reduced polling.",
   "releases": [
     {
       "version": 45,
@@ -29,68 +29,97 @@
     {
       "version": 51,
       "notes": "Email OTP password recovery with original login design."
+    },
+    {
+      "version": 60,
+      "notes": "Release candidate: account settings, opt-in offline read cache, marks backup/merge, verified downloads and reduced polling."
     }
   ],
   "files": [
     {
       "path": "app-icon-192.png",
-      "bytes": 20836
+      "bytes": 20836,
+      "sha256": "14c9c9c8a4fabb722495f9be1ebe259b8f0845c015a88a2ede89e42b6876a87a"
     },
     {
       "path": "app-icon-512.png",
-      "bytes": 37771
+      "bytes": 37771,
+      "sha256": "8a1f8693ffbcd35961f417b398d9f9fe29660d28712a0dc07489ff7510414043"
     },
     {
       "path": "app.js",
-      "bytes": 16508
+      "bytes": 16508,
+      "sha256": "81b5d7763fdfea71dffff993a2d458ceb598f1cffee99ee6fecbfd03bfb44fcb"
     },
     {
       "path": "class-links.js",
-      "bytes": 4426
+      "bytes": 4426,
+      "sha256": "b58528bcf5652dff81256a8ead6d9d32974c9a231b7ddb72607b1b7119b92a56"
     },
     {
       "path": "cloud.js",
-      "bytes": 20989
+      "bytes": 27159,
+      "sha256": "b47d988e57dc0cbf4fc247ccf4d68fabe1eb948d4bad60ea86f225496e97e536"
     },
     {
       "path": "config.js",
-      "bytes": 158
+      "bytes": 158,
+      "sha256": "2d0e668c94613a95ee5828f88ec6c7d9fc6527f630df4f3208bfd8d6999af225"
     },
     {
       "path": "countdown.js",
-      "bytes": 903
+      "bytes": 903,
+      "sha256": "daf1f7a1e1062d0a63f79e3942c1663bb90f7844bfad0392dfc70dd47e18bbb1"
     },
     {
       "path": "dialogs.js",
-      "bytes": 1039
+      "bytes": 1039,
+      "sha256": "791557086214eff8a8ec93353bffddb0a0d47985aee4a9165c3ce1686730d5f4"
     },
     {
       "path": "index.html",
-      "bytes": 21406
+      "bytes": 22824,
+      "sha256": "dd2765821a15b3668718dab1a0f93f23eb68a33ad5988f43a3a3de2658020e78"
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 467
+      "bytes": 467,
+      "sha256": "45ef4b3d36ff6bad13a8f808cda05f7c7c9e434a52416b36d07193b7c092da19"
     },
     {
       "path": "notifications.js",
-      "bytes": 2152
+      "bytes": 2198,
+      "sha256": "4162546f954d13aa220f42b5ba4807373e18a0d68f94d2f9a7cd511342b30500"
     },
     {
       "path": "papers.js",
-      "bytes": 9930
+      "bytes": 9977,
+      "sha256": "95eb891fb6f1332a09cb0b4a3b0e0dfd09a2c32fcab239fecd6e6c4a0dc3b0c4"
+    },
+    {
+      "path": "register-sw.js",
+      "bytes": 95,
+      "sha256": "1de754ec0a7ebd643a2e63dd81220a044af73567d54ab35ecde78852a97c676d"
     },
     {
       "path": "report.js",
-      "bytes": 5606
+      "bytes": 5606,
+      "sha256": "4448c1e1d91ff14a335a9fe3d5dc7a0ff3470a0e59ba99c80378aaa6f0764d25"
     },
     {
       "path": "style.css",
-      "bytes": 30039
+      "bytes": 30496,
+      "sha256": "51c53695d420e1fad08ee12d793c8196359f5a8bcb297dfe716e083a18a09211"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1101,
+      "sha256": "59c413e6be8f9ce66013f49e671f8c7f575dd9277cfa03f40e82503e8f1bb379"
     },
     {
       "path": "updater.js",
-      "bytes": 6112
+      "bytes": 6301,
+      "sha256": "4d48b269967adbadfc959f3513908d2b5e28beec8903c377923dc87e275016d4"
     }
   ]
 }
