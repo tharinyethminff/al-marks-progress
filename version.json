@@ -1,10 +1,10 @@
 {
-  "version": 43,
-  "notes": "Device-aware PWA installation screen and browser fallback.",
+  "version": 44,
+  "notes": "Reduce manual refresh gestures and shortcuts; preserve automatic updates.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 18930
+      "bytes": 19939
     },
     {
       "path": "cloud.js",
@@ -16,7 +16,7 @@
     },
     {
       "path": "style.css",
-      "bytes": 27625
+      "bytes": 27748
     }
   ]
 }
