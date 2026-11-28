@@ -1,6 +1,6 @@
 {
-  "version": 66,
-  "notes": "Compact anchored notifications panel with clickable reminders and accessible icon controls.",
+  "version": 68,
+  "notes": "Device-specific installation screen with one highlighted action and no browser bypass.",
   "releases": [
     {
       "version": 45,
@@ -53,6 +53,10 @@
     {
       "version": 66,
       "notes": "Compact anchored notifications panel with clickable reminders and accessible icon controls."
+    },
+    {
+      "version": 68,
+      "notes": "Device-specific installation screen with one highlighted action and no browser bypass."
     }
   ],
   "files": [
@@ -79,7 +83,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "3be9d672c6d725a50e6fa45709f715c64f6eb5053487fbab866718cb7ef04f75"
+      "sha256": "964a8bd5a054f324acea4dfdf8047aaedaab9725633ad31f97601927b6c64eb3"
     },
     {
       "path": "config.js",
@@ -98,8 +102,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25330,
-      "sha256": "790435960383691c27174ac5bba54802728575ff9ec14a55b2c323f436704e3f"
+      "bytes": 25573,
+      "sha256": "81f5e1c46377fd7b965f381a040d1a21f977e0d10b4da48b5843f140c549d14a"
     },
     {
       "path": "manifest.webmanifest",
@@ -134,12 +138,12 @@
     {
       "path": "sw.js",
       "bytes": 1129,
-      "sha256": "307e6605951c1519c92c4c86ff6551b5d86c15efcdfd50b733988dc63fabbe7d"
+      "sha256": "287401431e1efa9237c8b749abc4779b10100891d29a7da93e5b554d215e60c2"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "e9d7d6b470458bb5f8d162f2a9c084d2837ac500b04c962a039fc47cecff05c2"
+      "sha256": "1ccc4266120f2e38a31f329de6b6e23676e8dcb509756291c4edddca0ee7d14d"
     },
     {
       "path": "app-icon-maskable-512.png",
