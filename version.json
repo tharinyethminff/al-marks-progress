@@ -1,6 +1,6 @@
 {
-  "version": 62,
-  "notes": "Optional Windows desktop installer; existing PWA retained.",
+  "version": 63,
+  "notes": "Correct Windows installer URL and dark startup background; preserve existing accounts and PWA.",
   "releases": [
     {
       "version": 45,
@@ -41,6 +41,10 @@
     {
       "version": 62,
       "notes": "Optional Windows desktop installer; existing PWA retained."
+    },
+    {
+      "version": 63,
+      "notes": "Correct Windows installer URL and dark startup background; preserve existing accounts and PWA."
     }
   ],
   "files": [
@@ -67,7 +71,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "541f8560ee82875c925103f5bdf6e53411b6e04cd6f9d77a80ea07ca8f5cf5ff"
+      "sha256": "0d6b73e0635f7210b94c335c77d8a931a14b6903a5a1795f6a13117b04b8d8f0"
     },
     {
       "path": "config.js",
@@ -86,8 +90,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 24559,
-      "sha256": "db0df8d7cdd8ee253fc7e23dbf061f66c75f73609811945908ce0b1d4c473e41"
+      "bytes": 24476,
+      "sha256": "25bf829275fa71050e4e219fd7d0dc700252067b3c0129116bc31f7ba9cd60a4"
     },
     {
       "path": "manifest.webmanifest",
@@ -122,12 +126,12 @@
     {
       "path": "sw.js",
       "bytes": 1101,
-      "sha256": "2a47b5e5a86cf1d66681d20820dd46c95feefa38e8b7570017d16d5be6603da6"
+      "sha256": "4335e6213d844f64f11acdaa0c6940e8bb86ae38c2a80d0cc29f62199969a961"
     },
     {
       "path": "updater.js",
       "bytes": 6301,
-      "sha256": "0baf6d8d3b070839e82fe282870feecb1634a11ceb3027ea6a24b1581d40fca0"
+      "sha256": "a1289aaeb810685fd29087e3a13ca77fea79faca2e2e5273f70a46d4c2b1ce3d"
     }
   ]
 }
