@@ -1,18 +1,84 @@
 {
-  "version": 49,
-  "notes": "Replace native app alerts and confirmations with in-app dialogs.",
+  "version": 50,
+  "notes": "Cumulative update manifest, missed release notes, startup and resume checks.",
+  "releases": [
+    {
+      "version": 45,
+      "notes": "Creator credits with responsive purple and cyan glow animations."
+    },
+    {
+      "version": 46,
+      "notes": "Email OTP verification, persistent sessions, login and logout UI, simplified marks entry."
+    },
+    {
+      "version": 47,
+      "notes": "Original static login design; V46 authentication and marks changes retained."
+    },
+    {
+      "version": 48,
+      "notes": "Red login failure message; original static design and email verification retained."
+    },
+    {
+      "version": 49,
+      "notes": "Replace native app alerts and confirmations with in-app dialogs."
+    },
+    {
+      "version": 50,
+      "notes": "Cumulative update manifest, missed release notes, startup and resume checks."
+    }
+  ],
   "files": [
     {
-      "path": "index.html",
-      "bytes": 20319
+      "path": "app-icon-192.png",
+      "bytes": 20836
+    },
+    {
+      "path": "app-icon-512.png",
+      "bytes": 37771
+    },
+    {
+      "path": "app.js",
+      "bytes": 16508
+    },
+    {
+      "path": "class-links.js",
+      "bytes": 4426
     },
     {
       "path": "cloud.js",
       "bytes": 17973
     },
     {
-      "path": "app.js",
-      "bytes": 16508
+      "path": "config.js",
+      "bytes": 158
+    },
+    {
+      "path": "countdown.js",
+      "bytes": 903
+    },
+    {
+      "path": "dialogs.js",
+      "bytes": 1039
+    },
+    {
+      "path": "index.html",
+      "bytes": 20319
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 467
+    },
+    {
+      "path": "notifications.js",
+      "bytes": 2152
+    },
+    {
+      "path": "papers.js",
+      "bytes": 9930
+    },
+    {
+      "path": "report.js",
+      "bytes": 5606
     },
     {
       "path": "style.css",
@@ -20,19 +86,7 @@
     },
     {
       "path": "updater.js",
-      "bytes": 5546
-    },
-    {
-      "path": "dialogs.js",
-      "bytes": 1039
-    },
-    {
-      "path": "class-links.js",
-      "bytes": 4426
-    },
-    {
-      "path": "papers.js",
-      "bytes": 9930
+      "bytes": 6112
     }
   ]
 }
