@@ -1,0 +1,4 @@
+V62: optional Windows desktop edition
+Upload the archive contents to the existing repository, including .github/workflows/windows-desktop.yml and desktop/.
+GitHub Actions > Build Windows Desktop Installer > Run workflow. Download the artifact after a successful build and extract MarksTracker-Setup.exe. Test on Windows before publishing. Upload the tested EXE to repository path downloads/MarksTracker-Setup.exe (Cloudflare Pages maximum individual file size 25 MiB). The website only shows the download link when a non-HTML file is available. Existing PWA remains available.
+Unsigned installer may trigger Windows reputation warnings; do not bypass warnings. Obtain code signing before broad distribution. No SQL changes. Native wrapper is not built or tested here. External links, login, offline and updates need Windows testing.
