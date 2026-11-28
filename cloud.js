@@ -49,6 +49,30 @@ function startPartner(){
  let backdropPress=false;dialog.addEventListener('pointerdown',ev=>{backdropPress=outside(ev);});dialog.addEventListener('pointercancel',()=>{backdropPress=false;});dialog.addEventListener('click',ev=>{const close=backdropPress&&outside(ev);backdropPress=false;if(close&&dialog.open)dialog.close();});
 dialog.addEventListener('close',()=>{version++;list.replaceChildren();});e('partnerInvite').onclick=()=>act(()=>db.rpc('partner_invite_v33').then(check));e('partnerJoin').onclick=()=>act(async()=>{if(!confirm('Request mutual read-only marks sharing?'))return;check(await db.rpc('partner_join_v33',{code:e('partnerCode').value.trim()}));e('partnerCode').value='';});setInterval(()=>{if(dialog.open&&!document.hidden)act(refresh);},5000);
 }
+// Temporary update drafts, isolated by account and browser tab.
+const draftFields=['subject','examName','examDate','marks','maxMarks'];
+let draftReady=false;
+window.addEventListener('tracker-subject',()=>{draftReady=true;restoreUpdateDraft().catch(err=>{e('formMessage').textContent='Draft recovery failed. Reload to retry: '+err.message;});});
+window.saveUpdateDraft=async()=>{
+ if(!uid)return;
+ if(!draftReady){if(e('mainShell').hidden)return;throw Error('Dashboard is still loading');}
+ if(e('saveResult').disabled)throw Error('A result is being saved. Try again shortly.');
+ const fields=Object.fromEntries(draftFields.map(id=>[id,e(id).value]));
+ const editing=typeof editId!=='undefined'?editId:null;
+ if(!fields.examName&&!fields.marks&&editing==null)return;
+ let token=sessionStorage.getItem('trackerDraftToken');if(!token){token=crypto.randomUUID();sessionStorage.setItem('trackerDraftToken',token);}
+ check(await db.from('tracker_update_drafts_v41').upsert({user_id:uid,token,draft:{fields,editing},updated_at:new Date().toISOString()}));
+};
+async function restoreUpdateDraft(){
+ const token=sessionStorage.getItem('trackerDraftToken');if(!token||!uid)return;
+ const row=check(await db.from('tracker_update_drafts_v41').select('draft').eq('user_id',uid).eq('token',token).maybeSingle());if(!row)return;
+ const {fields,editing}=row.draft;
+ if(![...e('subject').options].some(o=>o.value===fields.subject))throw Error('Draft subject is unavailable');
+ for(const id of draftFields)e(id).value=String(fields[id]??'');
+ if(editing!=null){editId=editing;e('saveResult').textContent='Save changes';e('cancelEdit').hidden=false;}
+ e('formMessage').textContent='Your unfinished result was restored. Review and save it.';
+ check(await db.from('tracker_update_drafts_v41').delete().eq('user_id',uid).eq('token',token));sessionStorage.removeItem('trackerDraftToken');
+}
 const original=window.fetch.bind(window);
 const result=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 async function marks(){let out=[];for(let i=0;;i+=500){const rows=check(await db.from('private_marks_v22').select('*').eq('user_id',uid).order('exam_date').order('id').range(i,i+499));out.push(...rows);if(rows.length<500)return out;}}

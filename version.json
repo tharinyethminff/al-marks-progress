@@ -1,6 +1,6 @@
 {
-  "version": 40,
-  "notes": "Startup update reminder and eight-minute checks.",
+  "version": 41,
+  "notes": "Direct update with private temporary marks draft recovery; eight-minute checks.",
   "files": [
     {
       "path": "index.html",
@@ -8,11 +8,11 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 15213
+      "bytes": 17081
     },
     {
       "path": "updater.js",
-      "bytes": 5237
+      "bytes": 5306
     }
   ]
 }
