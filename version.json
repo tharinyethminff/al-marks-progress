@@ -1,6 +1,6 @@
 {
-  "version": 63,
-  "notes": "Correct Windows installer URL and dark startup background; preserve existing accounts and PWA.",
+  "version": 64,
+  "notes": "Maskable Android icon and hidden scrollbars; existing Windows installer and data unchanged.",
   "releases": [
     {
       "version": 45,
@@ -45,6 +45,10 @@
     {
       "version": 63,
       "notes": "Correct Windows installer URL and dark startup background; preserve existing accounts and PWA."
+    },
+    {
+      "version": 64,
+      "notes": "Maskable Android icon and hidden scrollbars; existing Windows installer and data unchanged."
     }
   ],
   "files": [
@@ -71,7 +75,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "0d6b73e0635f7210b94c335c77d8a931a14b6903a5a1795f6a13117b04b8d8f0"
+      "sha256": "1692c76625dad2c5fe669ef48bcfdbceacb9216ee7db46309283b03158f25f13"
     },
     {
       "path": "config.js",
@@ -91,12 +95,12 @@
     {
       "path": "index.html",
       "bytes": 24476,
-      "sha256": "25bf829275fa71050e4e219fd7d0dc700252067b3c0129116bc31f7ba9cd60a4"
+      "sha256": "ce73262d24c0bf03f3315b7ebba8c8fad46d950695b13b4a73d88f771d8f0105"
     },
     {
       "path": "manifest.webmanifest",
-      "bytes": 467,
-      "sha256": "45ef4b3d36ff6bad13a8f808cda05f7c7c9e434a52416b36d07193b7c092da19"
+      "bytes": 604,
+      "sha256": "0690292c39e3b4e1daea00afe8dc7b8df45acde69eeb3029aa68bdea301e3f11"
     },
     {
       "path": "notifications.js",
@@ -120,18 +124,23 @@
     },
     {
       "path": "style.css",
-      "bytes": 33889,
-      "sha256": "19aeba02477a9eed5d53b2c897a8765bb26feded3ebc946edf0e2af6bad8f051"
+      "bytes": 34123,
+      "sha256": "5a71a2b548e4d8034a71d656492e794037035751049a19298ae55c86093d25f8"
     },
     {
       "path": "sw.js",
-      "bytes": 1101,
-      "sha256": "4335e6213d844f64f11acdaa0c6940e8bb86ae38c2a80d0cc29f62199969a961"
+      "bytes": 1129,
+      "sha256": "6dcf64ff752bd7b3b63b3e8fbe9dd25915d80b2490ff48bb54107d985283b659"
     },
     {
       "path": "updater.js",
-      "bytes": 6301,
-      "sha256": "a1289aaeb810685fd29087e3a13ca77fea79faca2e2e5273f70a46d4c2b1ce3d"
+      "bytes": 6329,
+      "sha256": "818836c1331d8f69539dbe0f8fb7219da1f692e11f10978b01ef3eae832c80d7"
+    },
+    {
+      "path": "app-icon-maskable-512.png",
+      "bytes": 47976,
+      "sha256": "176375977bd9e63387c551c1bf9d04c06bfb2ec5f755900bcf740fb27e87fe2a"
     }
   ]
 }
