@@ -1,6 +1,6 @@
 {
-  "version": 39,
-  "notes": "Automatic update checks every 2 hours; Later postpones reminders for 2 hours.",
+  "version": 40,
+  "notes": "Startup update reminder and two-hour checks.",
   "files": [
     {
       "path": "index.html",
@@ -12,7 +12,7 @@
     },
     {
       "path": "updater.js",
-      "bytes": 4765
+      "bytes": 5239
     }
   ]
 }
