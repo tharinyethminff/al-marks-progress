@@ -1,14 +1,14 @@
 {
-  "version": 36,
-  "notes": "Advanced update manager with measured file progress and local update history.",
+  "version": 37,
+  "notes": "One-time subject selection. Subject settings removed from dashboard.",
   "files": [
     {
       "path": "index.html",
-      "bytes": 15538
+      "bytes": 15629
     },
     {
       "path": "cloud.js",
-      "bytes": 14510
+      "bytes": 14662
     },
     {
       "path": "updater.js",
