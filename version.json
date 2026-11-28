@@ -1,6 +1,6 @@
 {
-  "version": 68,
-  "notes": "Device-specific installation screen with one highlighted action and no browser bypass.",
+  "version": 70,
+  "notes": "Versioned installer download and network-only installer cache protection.",
   "releases": [
     {
       "version": 45,
@@ -57,6 +57,10 @@
     {
       "version": 68,
       "notes": "Device-specific installation screen with one highlighted action and no browser bypass."
+    },
+    {
+      "version": 70,
+      "notes": "Versioned installer download and network-only installer cache protection."
     }
   ],
   "files": [
@@ -83,7 +87,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "964a8bd5a054f324acea4dfdf8047aaedaab9725633ad31f97601927b6c64eb3"
+      "sha256": "9a16ce9cc41863f8e5317986208a55477b00698494f422c746b2bbdff915a7d7"
     },
     {
       "path": "config.js",
@@ -102,8 +106,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 25573,
-      "sha256": "81f5e1c46377fd7b965f381a040d1a21f977e0d10b4da48b5843f140c549d14a"
+      "bytes": 25581,
+      "sha256": "9caf4cb71f9cfca21f19011c6a897ed3299ff714d24c58f5cb357668bae998be"
     },
     {
       "path": "manifest.webmanifest",
@@ -137,13 +141,13 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1129,
-      "sha256": "287401431e1efa9237c8b749abc4779b10100891d29a7da93e5b554d215e60c2"
+      "bytes": 1288,
+      "sha256": "30dd9c72c618cee7424f478f3dd76c6e42c007da3fac9e62ba8793ed22bc092a"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "1ccc4266120f2e38a31f329de6b6e23676e8dcb509756291c4edddca0ee7d14d"
+      "sha256": "56e26906d073ec82ffbc0bf01bde98ee99c1c82b90f553b33c2d4a4be57c2e34"
     },
     {
       "path": "app-icon-maskable-512.png",
