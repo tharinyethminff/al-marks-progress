@@ -24,7 +24,11 @@ fn main() {
         })
         .on_page_load(|webview, payload| {
             if webview.label() == "main" && matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
-                if let Some(main) = webview.app_handle().get_webview_window("main") { reveal(&main); }
+                let handle = webview.app_handle().clone();
+                let ui = handle.clone();
+                let _ = handle.run_on_main_thread(move || {
+                    if let Some(main) = ui.get_webview_window("main") { reveal(&main); }
+                });
             }
         })
         .run(tauri::generate_context!()).expect("Marks Tracker failed to start");
