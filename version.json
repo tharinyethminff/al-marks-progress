@@ -1,6 +1,6 @@
 {
-  "version": 60,
-  "notes": "Release candidate: account settings, opt-in offline read cache, marks backup/merge, verified downloads and reduced polling.",
+  "version": 61,
+  "notes": "Account Settings premium styling, accessible offline switch and safe backdrop dismissal.",
   "releases": [
     {
       "version": 45,
@@ -33,6 +33,10 @@
     {
       "version": 60,
       "notes": "Release candidate: account settings, opt-in offline read cache, marks backup/merge, verified downloads and reduced polling."
+    },
+    {
+      "version": 61,
+      "notes": "Account Settings premium styling, accessible offline switch and safe backdrop dismissal."
     }
   ],
   "files": [
@@ -58,8 +62,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 27159,
-      "sha256": "b47d988e57dc0cbf4fc247ccf4d68fabe1eb948d4bad60ea86f225496e97e536"
+      "bytes": 27804,
+      "sha256": "70b52df8bf883b5320bfbc21bece726cc80a3f63aecc69a09aa6c6136fd0cc02"
     },
     {
       "path": "config.js",
@@ -78,8 +82,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 22824,
-      "sha256": "dd2765821a15b3668718dab1a0f93f23eb68a33ad5988f43a3a3de2658020e78"
+      "bytes": 23829,
+      "sha256": "8da9f36f8ffdf731df091141984b24e11aa7b6e60963feec1adfb68d08b585aa"
     },
     {
       "path": "manifest.webmanifest",
@@ -108,18 +112,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 30496,
-      "sha256": "51c53695d420e1fad08ee12d793c8196359f5a8bcb297dfe716e083a18a09211"
+      "bytes": 33889,
+      "sha256": "19aeba02477a9eed5d53b2c897a8765bb26feded3ebc946edf0e2af6bad8f051"
     },
     {
       "path": "sw.js",
       "bytes": 1101,
-      "sha256": "59c413e6be8f9ce66013f49e671f8c7f575dd9277cfa03f40e82503e8f1bb379"
+      "sha256": "ec00d93c5be377d6b997d547d87a637b6fda8f8a49b770ec538cc85e97f185c1"
     },
     {
       "path": "updater.js",
       "bytes": 6301,
-      "sha256": "4d48b269967adbadfc959f3513908d2b5e28beec8903c377923dc87e275016d4"
+      "sha256": "6b37bb5236136a5d7bb6a35c081190eb63daf680dafd924e2fc2bdf6ac71ccb0"
     }
   ]
 }
