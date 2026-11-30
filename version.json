@@ -1,6 +1,6 @@
 {
-  "version": 79,
-  "notes": "Remove Android MAIN launcher intents; use direct app schemes without explicit store fallback. Telegram uses system-selected handler. Device testing required.",
+  "version": 80,
+  "notes": "Restore both mobile launch menus; package-targeted Android links with local fallback; iOS deep links. Device testing required; no installed-app detection.",
   "releases": [
     {
       "version": 45,
@@ -81,6 +81,10 @@
     {
       "version": 79,
       "notes": "Remove Android MAIN launcher intents; use direct app schemes without explicit store fallback. Telegram uses system-selected handler. Device testing required."
+    },
+    {
+      "version": 80,
+      "notes": "Restore both mobile launch menus; package-targeted Android links with local fallback; iOS deep links. Device testing required; no installed-app detection."
     }
   ],
   "files": [
@@ -121,13 +125,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 2848,
-      "sha256": "d55c78448232f2f75663e5b2e28b7ead44a9fa40c55b388b07f6b651bced8151"
+      "bytes": 3486,
+      "sha256": "6711a04ba76061fff902a6d8d4549f66fbdaab0e01bc2d58fdbfea4bdf2957ab"
     },
     {
       "path": "index.html",
       "bytes": 27841,
-      "sha256": "9c493b00b3ecf31e996ff41addb51f5d111e32e854a91ced2f430b52823536d4"
+      "sha256": "c300f049bff52f78ec1f15ebd64509b440ce475796f4a7cd14beb7e99b594610"
     },
     {
       "path": "manifest.webmanifest",
@@ -156,18 +160,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 38731,
-      "sha256": "7a8fcf8e8727bbfe4542b226c9ca99e45567f451634462b5a14a378d90084c85"
+      "bytes": 39115,
+      "sha256": "72bd4948e00d66f42a6eb738fe651efef94ee98dc5c879073e194ae7eb586d28"
     },
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "42675b769c3ba8972aeec17cbc212c6fe0e7d2c9e600413a3084854d1697ca98"
+      "sha256": "1e3234141c63d24da38d52056a676646384707f401255d9f82e2b8f49f268daa"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "31a573541efeb6690319ec3161adea60173661bbf6da9f32ee79f3698a0e57a2"
+      "sha256": "98ac610751138f77fef7cebaac4be8242b1f6a404c2369695f5fc7125efab7a4"
     },
     {
       "path": "app-icon-maskable-512.png",

@@ -137,3 +137,7 @@ body { animation: none; }
  button, [role="button"] { transition:none; }
  .primary:hover { filter:none; }
 }
+
+/* V80: keep launcher menus hidden until opened and suppress sticky touch hover. */
+#waOpen[hidden],#tgOpen[hidden],#waMenu[hidden],#tgMenu[hidden],#tgMenu button[hidden]{display:none!important}
+@media(hover:none){#waMenu button:hover,#tgMenu button:hover{background:transparent}#waOpen,#tgOpen,#waMenu button,#tgMenu button{transition:none;-webkit-tap-highlight-color:transparent}}
