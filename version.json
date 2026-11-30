@@ -1,6 +1,6 @@
 {
-  "version": 73,
-  "notes": "Mobile WhatsApp and WhatsApp Business quick access; desktop unchanged.",
+  "version": 76,
+  "notes": "Mobile WhatsApp and Telegram shortcuts with app selection; desktop unchanged.",
   "releases": [
     {
       "version": 45,
@@ -65,6 +65,10 @@
     {
       "version": 73,
       "notes": "Mobile WhatsApp and WhatsApp Business quick access; desktop unchanged."
+    },
+    {
+      "version": 76,
+      "notes": "Mobile WhatsApp and Telegram shortcuts with app selection; desktop unchanged."
     }
   ],
   "files": [
@@ -91,7 +95,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "fb69163a225520dc86faf2d4bc26d500629ab88bea3a58e43daf281fb2f984c8"
+      "sha256": "d0a71499b0e22c6de1cd09dfcad0fe430ddc89e431dd945415a88f8f77274a84"
     },
     {
       "path": "config.js",
@@ -105,13 +109,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 2546,
-      "sha256": "4837e8f3c5ce31840b3b0bdce97ad25e5cdf7b3ffee618fba96ba915e2d87b30"
+      "bytes": 2826,
+      "sha256": "0659967daee8772df5b9754c5e5b4b977aca92f4cbac7b92af2363cd8d01582c"
     },
     {
       "path": "index.html",
-      "bytes": 26888,
-      "sha256": "ca170ddde87fece878860e6e114fbd7ebab98460d468b12dd866062d26d07e32"
+      "bytes": 27841,
+      "sha256": "7db9691cbe0c4aca290b0b7e3e749782c178c730a833e0e79a56b881d119395c"
     },
     {
       "path": "manifest.webmanifest",
@@ -140,18 +144,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 37019,
-      "sha256": "083676030dc1c4f6abb73c3a1846caf3a709e0cad3d6341aeee0893fe8e0bc30"
+      "bytes": 37932,
+      "sha256": "90b3a765b10ea00d2e5ea6b60eb3f238905cf2e470ef713b7e2ada7cab6de3e5"
     },
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "35253d80cc78f5a8c4b8954ff42bd13dc21511faff4cd92098d3b66718a0334b"
+      "sha256": "d3758635957ba6f26d5acc9ea9a9d0f79eaa7a7f2d6703e7c053cd1a30094808"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "c9bade439cfb0e3f5e2655fa2d2e4c937fd40b29532117cb50fb2645f997e3aa"
+      "sha256": "572fa7f20abd241a06044fd10a752f08135a0dfdf79f67aa8d4be7b42de88b4e"
     },
     {
       "path": "app-icon-maskable-512.png",
