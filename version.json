@@ -1,6 +1,6 @@
 {
-  "version": 77,
-  "notes": "Reduced tap highlight and rendering effects; mobile launcher no longer targets a WhatsApp chat on Android.",
+  "version": 79,
+  "notes": "Remove Android MAIN launcher intents; use direct app schemes without explicit store fallback. Telegram uses system-selected handler. Device testing required.",
   "releases": [
     {
       "version": 45,
@@ -73,6 +73,14 @@
     {
       "version": 77,
       "notes": "Reduced tap highlight and rendering effects; mobile launcher no longer targets a WhatsApp chat on Android."
+    },
+    {
+      "version": 78,
+      "notes": "iOS launcher compatibility: direct Telegram launch, WhatsApp chooser, iPad detection. App URL schemes require device testing."
+    },
+    {
+      "version": 79,
+      "notes": "Remove Android MAIN launcher intents; use direct app schemes without explicit store fallback. Telegram uses system-selected handler. Device testing required."
     }
   ],
   "files": [
@@ -113,13 +121,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 2944,
-      "sha256": "bc5ab957baaa347313587a93dc066b9230b51f2025a5b546f69bb47cc229a190"
+      "bytes": 2848,
+      "sha256": "d55c78448232f2f75663e5b2e28b7ead44a9fa40c55b388b07f6b651bced8151"
     },
     {
       "path": "index.html",
       "bytes": 27841,
-      "sha256": "08d436cb721d949b3bef12abc139a3d28914b4019aab4a2ab2624ecde3e2bb8f"
+      "sha256": "9c493b00b3ecf31e996ff41addb51f5d111e32e854a91ced2f430b52823536d4"
     },
     {
       "path": "manifest.webmanifest",
@@ -154,12 +162,12 @@
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "6abf6e08b4866eb3d490395a965e1d33fa77b0a0a350fd1e6dfce91d68701615"
+      "sha256": "42675b769c3ba8972aeec17cbc212c6fe0e7d2c9e600413a3084854d1697ca98"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "b219c60683fbe361c3fd0944058fd91c4a9ad16f4a23a5d277329a14530adef4"
+      "sha256": "31a573541efeb6690319ec3161adea60173661bbf6da9f32ee79f3698a0e57a2"
     },
     {
       "path": "app-icon-maskable-512.png",
