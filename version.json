@@ -1,6 +1,6 @@
 {
-  "version": 76,
-  "notes": "Mobile WhatsApp and Telegram shortcuts with app selection; desktop unchanged.",
+  "version": 77,
+  "notes": "Reduced tap highlight and rendering effects; mobile launcher no longer targets a WhatsApp chat on Android.",
   "releases": [
     {
       "version": 45,
@@ -69,6 +69,10 @@
     {
       "version": 76,
       "notes": "Mobile WhatsApp and Telegram shortcuts with app selection; desktop unchanged."
+    },
+    {
+      "version": 77,
+      "notes": "Reduced tap highlight and rendering effects; mobile launcher no longer targets a WhatsApp chat on Android."
     }
   ],
   "files": [
@@ -95,7 +99,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "d0a71499b0e22c6de1cd09dfcad0fe430ddc89e431dd945415a88f8f77274a84"
+      "sha256": "dae23a9c0b4ff14a3370f738c3fa9eaa34559de9275af06d03c147aca5758336"
     },
     {
       "path": "config.js",
@@ -109,13 +113,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 2826,
-      "sha256": "0659967daee8772df5b9754c5e5b4b977aca92f4cbac7b92af2363cd8d01582c"
+      "bytes": 2944,
+      "sha256": "bc5ab957baaa347313587a93dc066b9230b51f2025a5b546f69bb47cc229a190"
     },
     {
       "path": "index.html",
       "bytes": 27841,
-      "sha256": "7db9691cbe0c4aca290b0b7e3e749782c178c730a833e0e79a56b881d119395c"
+      "sha256": "08d436cb721d949b3bef12abc139a3d28914b4019aab4a2ab2624ecde3e2bb8f"
     },
     {
       "path": "manifest.webmanifest",
@@ -144,18 +148,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 37932,
-      "sha256": "90b3a765b10ea00d2e5ea6b60eb3f238905cf2e470ef713b7e2ada7cab6de3e5"
+      "bytes": 38731,
+      "sha256": "7a8fcf8e8727bbfe4542b226c9ca99e45567f451634462b5a14a378d90084c85"
     },
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "d3758635957ba6f26d5acc9ea9a9d0f79eaa7a7f2d6703e7c053cd1a30094808"
+      "sha256": "6abf6e08b4866eb3d490395a965e1d33fa77b0a0a350fd1e6dfce91d68701615"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "572fa7f20abd241a06044fd10a752f08135a0dfdf79f67aa8d4be7b42de88b4e"
+      "sha256": "b219c60683fbe361c3fd0944058fd91c4a9ad16f4a23a5d277329a14530adef4"
     },
     {
       "path": "app-icon-maskable-512.png",
