@@ -170,3 +170,5 @@ body { animation: none; }
 #dashboardView .records{max-height:none;overflow:visible}
 #dashboardView #backupStatus{font-size:11px;overflow-wrap:anywhere}
 }
+
+.screen-time-panel{display:none!important}.screen-time-panel #stTotal{font-size:2rem;color:#67e8f9}.st-row{margin:12px 0}.st-row label{display:flex;align-items:center;justify-content:space-between;gap:12px}.st-row input{width:90px}.st-track{height:7px;background:#303446;border-radius:8px;overflow:hidden;margin-top:6px}.st-fill{height:100%;border-radius:8px}.screen-time-panel button{margin-top:10px}.screen-time-panel #stChecked{width:auto}.screen-time-panel #stStatus{font-size:12px}@media(max-width:760px){#dashboardView .mobile-dashboard-nav{grid-template-columns:repeat(4,minmax(0,1fr))}#dashboardView[data-mobile-view=screen]>.screen-time-panel{display:block!important;padding:16px}#dashboardView[data-mobile-view=screen]>.content-grid{display:none!important}}

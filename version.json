@@ -1,6 +1,6 @@
 {
-  "version": 82,
-  "notes": "Numeric paper graph ordering, typo-tolerant paper names and paper-order comparisons.",
+  "version": 83,
+  "notes": "Compact manual screen time, local daily Telegram check-in and notification test. Background scheduling not configured.",
   "releases": [
     {
       "version": 45,
@@ -92,7 +92,11 @@
     },
     {
       "version": 82,
-      "notes": "Numeric paper graph ordering, typo-tolerant paper names and paper-order comparisons."
+      "notes": "Smart paper sorting and manual release cache selection. Initial migration requires device testing."
+    },
+    {
+      "version": 83,
+      "notes": "Compact manual screen time, local daily Telegram check-in and notification test. Background scheduling not configured."
     }
   ],
   "files": [
@@ -108,8 +112,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 18558,
-      "sha256": "3a2305a57e24a5c0ba07f654ed9e4b9b37e525c27260c5cf4e1912a2897afae7"
+      "bytes": 21720,
+      "sha256": "fd0262e7bcef2b59dd72c81a894e259d54da4d185e3e452c3dea6f6853fc6542"
     },
     {
       "path": "class-links.js",
@@ -119,7 +123,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "f9100146db46fe1960008acfe5e8e33444c68cf135bfe28a6ac62af53e829564"
+      "sha256": "4fb992d519b42426d59aa4a21723213de87826e45415ba0478daa64bfe0c58b2"
     },
     {
       "path": "config.js",
@@ -138,8 +142,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 28215,
-      "sha256": "a9238126d72a3ad2e2d1083b55f4128f5ae2288a64daaaf94f88b4fffd661784"
+      "bytes": 28954,
+      "sha256": "3c069b88066f3dc101d8a83cb79e2c727dc564a0b72405881d0f53d6d245a31b"
     },
     {
       "path": "manifest.webmanifest",
@@ -168,18 +172,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 41367,
-      "sha256": "19c9cfeb9c95dbc847d94dde4fcda463d657e8ec35b28ca0988e73e1cc1b74b8"
+      "bytes": 42136,
+      "sha256": "cdb5ba0f805d6b61d78f93bfa33173cfc8998411122cb733cc75dab251d753cb"
     },
     {
       "path": "sw.js",
-      "bytes": 1288,
-      "sha256": "b3a05d064b9f98fd650e2e61395f590f96e942f3c4baf52dd4b1f3e6fcbc6869"
+      "bytes": 1916,
+      "sha256": "1b53d36fa4f4dc6921abafe7f19d093ce8ead107f3fe093b1cfd0a013c22b37b"
     },
     {
       "path": "updater.js",
-      "bytes": 6329,
-      "sha256": "6814deea5391e2c51d8c731f96ff22d8f5ec2054c3cfb3606715554d2f4fe382"
+      "bytes": 6981,
+      "sha256": "46c1d15811f895d5e14022c25fe7f52786a10970d563054642d100268e1c490b"
     },
     {
       "path": "app-icon-maskable-512.png",
