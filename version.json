@@ -1,6 +1,6 @@
 {
-  "version": 93,
-  "notes": "Restore original notification bell on Android and integrate native update notices.",
+  "version": 94,
+  "notes": "Recover missing release cache and bypass PWA cache for native desktop-mode clients.",
   "releases": [
     {
       "version": 45,
@@ -105,6 +105,10 @@
     {
       "version": 93,
       "notes": "Restore original notification bell on Android and integrate native update notices."
+    },
+    {
+      "version": 94,
+      "notes": "Recover missing release cache and bypass PWA cache for native desktop-mode clients."
     }
   ],
   "files": [
@@ -131,7 +135,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "2ad2b1b65886ad981262fc319ef81278431cedca4cdd4be976d7312f6b331cb4"
+      "sha256": "a6822119d718848af9a3568dfb782a9c8e97dbff1a0980906bd93df38644b57c"
     },
     {
       "path": "config.js",
@@ -151,7 +155,7 @@
     {
       "path": "index.html",
       "bytes": 28954,
-      "sha256": "1b48768f847c30e4cf80fcb6b4759d31ebff2a1476d47e5fbdbbf50655e64e61"
+      "sha256": "d680786f703f937a069802f1cff2044e68ce1f6f0030452e085594cf5ce55a13"
     },
     {
       "path": "manifest.webmanifest",
@@ -170,8 +174,8 @@
     },
     {
       "path": "register-sw.js",
-      "bytes": 95,
-      "sha256": "1de754ec0a7ebd643a2e63dd81220a044af73567d54ab35ecde78852a97c676d"
+      "bytes": 139,
+      "sha256": "b8646c5b7c992e1bfc728a450830554dea3300bb0a6e0ad9ac407c74571de157"
     },
     {
       "path": "report.js",
@@ -185,13 +189,13 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1916,
-      "sha256": "c43f380b8c2d023b7d63027aecc16d0058a8253d8cb65f2b89ff5f24c67dc1a6"
+      "bytes": 2126,
+      "sha256": "14de1f14f5d3182de434a1aff0212f702a160af6d7f51855299743d45fb1274b"
     },
     {
       "path": "updater.js",
       "bytes": 11519,
-      "sha256": "ba34f8f3ab7110e74928107521c80c8944196b13194d41c8dbd612b678892099"
+      "sha256": "f602a307f388456e0d6c50001f75cfdff9528783183d380213dd65cbf8cab17c"
     },
     {
       "path": "app-icon-maskable-512.png",

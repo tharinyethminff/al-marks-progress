@@ -1,1 +1,1 @@
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(console.warn);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(console.warn);
