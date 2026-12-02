@@ -1,4 +1,5 @@
-name: Build Android Mobile Prototype
+
+name: Build Android Release
 
 on:
   workflow_dispatch:
@@ -22,23 +23,47 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Configure Android SDK
-        run: |
-          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
-          echo "/usr/local/lib/android/sdk/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
-
       - name: Install Android SDK
         run: |
-          sdkmanager --version
           sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
-      - name: Build test APK
+      - name: Build Release APK
         working-directory: mobile/android
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon assembleRelease
 
-      - uses: actions/upload-artifact@v4
+      - name: Sign Release APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEYSTORE="$RUNNER_TEMP/marks-tracker.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          APK="mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk"
+
+          mkdir -p release
+
+          "$TOOLS/zipalign" -f -p 4 "$APK" "$RUNNER_TEMP/aligned.apk"
+
+          "$TOOLS/apksigner" sign \
+            --ks "$KEYSTORE" \
+            --ks-type PKCS12 \
+            --ks-key-alias markstracker \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --key-pass env:KEYSTORE_PASSWORD \
+            --out release/MarksTracker-Android.apk \
+            "$RUNNER_TEMP/aligned.apk"
+
+          "$TOOLS/apksigner" verify --verbose --print-certs release/MarksTracker-Android.apk
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
         with:
-          name: MarksTracker-Android-Test
-          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          name: MarksTracker-Android-Release
+          path: release/MarksTracker-Android.apk
           if-no-files-found: error
