@@ -153,3 +153,9 @@ $("cancelSubjectSetup").onclick=()=>$("subjectSetup").close();
 $("subjectSetup").addEventListener("cancel",e=>{if($("mainShell").hidden)e.preventDefault();});
 $("subjectSetupForm").onsubmit=async e=>{e.preventDefault();try{const subject=new FormData(e.target).get("third");await request("/api/subject-choice",{method:"POST",body:JSON.stringify({subject})});location.reload();}catch(err){$("subjectSetupError").textContent=err.message;}};
 (async()=>{try{const {subject}=await request("/api/subject-choice");if(!["ICT","Chemistry"].includes(subject)){openSubjectSetup(null);return;}applySubject(subject);await load();}catch(e){window.trackerNotice("Could not load cloud database: "+e.message);}})();
+// V81 mobile dashboard navigation; desktop remains a single dashboard.
+(()=>{const view=document.getElementById('dashboardView'),nav=view.querySelector('.mobile-dashboard-nav'),mq=matchMedia('(max-width:760px)');
+function select(tab,scroll=true){view.dataset.mobileView=tab;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.dashboardTab===tab));if(tab==='overview'&&typeof chart!=='undefined'&&chart)requestAnimationFrame(()=>chart.resize());if(scroll&&mq.matches)nav.scrollIntoView({block:'start',behavior:'instant'});}
+nav.addEventListener('click',e=>{const b=e.target.closest('[data-dashboard-tab]');if(b)select(b.dataset.dashboardTab);});
+new MutationObserver(()=>{if(mq.matches&&!document.getElementById('cancelEdit').hidden)select('add');}).observe(document.getElementById('cancelEdit'),{attributes:true,attributeFilter:['hidden']});
+mq.addEventListener('change',()=>select('overview',false));})();

@@ -141,3 +141,32 @@ body { animation: none; }
 /* V80: keep launcher menus hidden until opened and suppress sticky touch hover. */
 #waOpen[hidden],#tgOpen[hidden],#waMenu[hidden],#tgMenu[hidden],#tgMenu button[hidden]{display:none!important}
 @media(hover:none){#waMenu button:hover,#tgMenu button:hover{background:transparent}#waOpen,#tgOpen,#waMenu button,#tgMenu button{transition:none;-webkit-tap-highlight-color:transparent}}
+
+/* V81: mobile-only compact dashboard */
+.mobile-dashboard-nav{display:none}
+@media(max-width:760px){
+#dashboardView .mobile-dashboard-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:#171b2b;border:1px solid #ffffff20;border-radius:12px;margin:12px 0;scroll-margin-top:12px}
+.mobile-dashboard-nav button{min-height:44px;padding:5px;font-size:12px;border:0;border-radius:8px;background:transparent;color:var(--text);cursor:pointer}
+.mobile-dashboard-nav button[aria-pressed=true]{background:#ffffff18;color:#83e7ef}
+#dashboardView[data-mobile-view=overview]>.content-grid,#dashboardView:not([data-mobile-view=overview])>:not(.mobile-dashboard-nav):not(.content-grid),#dashboardView[data-mobile-view=add] .history-panel,#dashboardView[data-mobile-view=records] .form-panel{display:none!important}
+#dashboardView>.stats-grid,#dashboardView .extra-panel>.stats-grid,#dashboardView>.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#dashboardView .stat-card,#dashboardView .subject-card{padding:10px 8px;min-width:0}
+#dashboardView .stat-label,#dashboardView .subject-top{font-size:9px;letter-spacing:0;overflow-wrap:anywhere}
+#dashboardView .stat-value,#dashboardView .subject-score{font-size:22px;margin:6px 0}
+#dashboardView .stat-value.best{font-size:15px;overflow-wrap:anywhere}
+#dashboardView .stat-foot,#dashboardView .subject-foot{font-size:10px;line-height:1.3}
+#dashboardView .subject-top b{display:none}
+#dashboardView .intro{padding:8px 0 12px;gap:8px}
+#dashboardView .intro h2{font-size:26px;letter-spacing:-1px;margin:4px 0}
+#dashboardView .intro-mark{font-size:25px;margin-bottom:4px}
+#dashboardView .exam-countdown{padding:12px}
+#dashboardView .extra-panel{margin:10px 0;padding:12px}
+#dashboardView .target-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#dashboardView .target-grid>div{padding:8px 6px;font-size:11px;overflow-wrap:anywhere}
+#dashboardView .chart-panel{padding:12px}
+#dashboardView .chart-wrap{height:210px;margin-top:8px}
+#dashboardView .chart-panel .panel-head{gap:6px}
+#dashboardView .content-grid{margin-top:8px}
+#dashboardView .records{max-height:none;overflow:visible}
+#dashboardView #backupStatus{font-size:11px;overflow-wrap:anywhere}
+}

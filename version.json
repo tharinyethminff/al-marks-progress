@@ -1,6 +1,6 @@
 {
-  "version": 80,
-  "notes": "Restore both mobile launch menus; package-targeted Android links with local fallback; iOS deep links. Device testing required; no installed-app detection.",
+  "version": 81,
+  "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback.",
   "releases": [
     {
       "version": 45,
@@ -85,6 +85,10 @@
     {
       "version": 80,
       "notes": "Restore both mobile launch menus; package-targeted Android links with local fallback; iOS deep links. Device testing required; no installed-app detection."
+    },
+    {
+      "version": 81,
+      "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback."
     }
   ],
   "files": [
@@ -100,18 +104,18 @@
     },
     {
       "path": "app.js",
-      "bytes": 16508,
-      "sha256": "81b5d7763fdfea71dffff993a2d458ceb598f1cffee99ee6fecbfd03bfb44fcb"
+      "bytes": 17458,
+      "sha256": "35fbe43accaaa9bfb4facabfdcc1ddcf2f868a7117c4f83dc408cfa48fea4a3b"
     },
     {
       "path": "class-links.js",
-      "bytes": 4426,
-      "sha256": "b58528bcf5652dff81256a8ead6d9d32974c9a231b7ddb72607b1b7119b92a56"
+      "bytes": 4808,
+      "sha256": "e6bbca2ad30070c5e3bf576eb51adae898cceb462eb1771c14d9599ea8287d35"
     },
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "dae23a9c0b4ff14a3370f738c3fa9eaa34559de9275af06d03c147aca5758336"
+      "sha256": "f9100146db46fe1960008acfe5e8e33444c68cf135bfe28a6ac62af53e829564"
     },
     {
       "path": "config.js",
@@ -130,8 +134,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27841,
-      "sha256": "c300f049bff52f78ec1f15ebd64509b440ce475796f4a7cd14beb7e99b594610"
+      "bytes": 28215,
+      "sha256": "444a6259ee531f453526ad31278a25a3bcbaae6ffe6d168204f1d3b7f1710292"
     },
     {
       "path": "manifest.webmanifest",
@@ -160,18 +164,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 39115,
-      "sha256": "72bd4948e00d66f42a6eb738fe651efef94ee98dc5c879073e194ae7eb586d28"
+      "bytes": 41367,
+      "sha256": "19c9cfeb9c95dbc847d94dde4fcda463d657e8ec35b28ca0988e73e1cc1b74b8"
     },
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "1e3234141c63d24da38d52056a676646384707f401255d9f82e2b8f49f268daa"
+      "sha256": "1f77d852df81a8a22428eba9f7a56ef1feb1bdc1aca82b3ba75e671ab4f5e77d"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "98ac610751138f77fef7cebaac4be8242b1f6a404c2369695f5fc7125efab7a4"
+      "sha256": "2fdce99870d4a09b9a6327ba705fbdbaf5f703eabab1ad7bb7a8d25f2520708a"
     },
     {
       "path": "app-icon-maskable-512.png",
