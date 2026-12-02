@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 <uses-permission android:name="android.permission.INTERNET"/>
-<queries><package android:name="com.whatsapp"/><package android:name="com.whatsapp.w4b"/><package android:name="org.telegram.messenger"/><package android:name="org.thunderdog.challegram"/></queries>
+<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/><uses-permission android:name="com.android.alarm.permission.SET_ALARM"/><queries><intent><action android:name="android.intent.action.SET_ALARM"/></intent><package android:name="com.whatsapp"/><package android:name="com.whatsapp.w4b"/><package android:name="org.telegram.messenger"/><package android:name="org.thunderdog.challegram"/></queries>
 <application android:label="Marks Tracker" android:icon="@drawable/tracker_icon" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false" android:allowBackup="false"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application>
 </manifest>
