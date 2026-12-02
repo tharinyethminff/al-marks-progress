@@ -1,6 +1,6 @@
 {
-  "version": 81,
-  "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback.",
+  "version": 82,
+  "notes": "Numeric paper graph ordering, typo-tolerant paper names and paper-order comparisons.",
   "releases": [
     {
       "version": 45,
@@ -89,6 +89,10 @@
     {
       "version": 81,
       "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback."
+    },
+    {
+      "version": 82,
+      "notes": "Numeric paper graph ordering, typo-tolerant paper names and paper-order comparisons."
     }
   ],
   "files": [
@@ -104,8 +108,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 17458,
-      "sha256": "35fbe43accaaa9bfb4facabfdcc1ddcf2f868a7117c4f83dc408cfa48fea4a3b"
+      "bytes": 18558,
+      "sha256": "3a2305a57e24a5c0ba07f654ed9e4b9b37e525c27260c5cf4e1912a2897afae7"
     },
     {
       "path": "class-links.js",
@@ -135,7 +139,7 @@
     {
       "path": "index.html",
       "bytes": 28215,
-      "sha256": "444a6259ee531f453526ad31278a25a3bcbaae6ffe6d168204f1d3b7f1710292"
+      "sha256": "a9238126d72a3ad2e2d1083b55f4128f5ae2288a64daaaf94f88b4fffd661784"
     },
     {
       "path": "manifest.webmanifest",
@@ -170,12 +174,12 @@
     {
       "path": "sw.js",
       "bytes": 1288,
-      "sha256": "1f77d852df81a8a22428eba9f7a56ef1feb1bdc1aca82b3ba75e671ab4f5e77d"
+      "sha256": "b3a05d064b9f98fd650e2e61395f590f96e942f3c4baf52dd4b1f3e6fcbc6869"
     },
     {
       "path": "updater.js",
       "bytes": 6329,
-      "sha256": "2fdce99870d4a09b9a6327ba705fbdbaf5f703eabab1ad7bb7a8d25f2520708a"
+      "sha256": "6814deea5391e2c51d8c731f96ff22d8f5ec2054c3cfb3606715554d2f4fe382"
     },
     {
       "path": "app-icon-maskable-512.png",
