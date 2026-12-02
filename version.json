@@ -1,6 +1,6 @@
 {
-  "version": 93,
-  "notes": "Restore original notification bell on Android and integrate native update notices.",
+  "version": 81,
+  "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback.",
   "releases": [
     {
       "version": 45,
@@ -89,22 +89,6 @@
     {
       "version": 81,
       "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback."
-    },
-    {
-      "version": 82,
-      "notes": "Smart paper sorting and manual release cache selection. Initial migration requires device testing."
-    },
-    {
-      "version": 83,
-      "notes": "Compact manual screen time, local daily Telegram check-in and notification test. Background scheduling not configured."
-    },
-    {
-      "version": 92,
-      "notes": "Official Android migration and native update notifications."
-    },
-    {
-      "version": 93,
-      "notes": "Restore original notification bell on Android and integrate native update notices."
     }
   ],
   "files": [
@@ -120,8 +104,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 21720,
-      "sha256": "fd0262e7bcef2b59dd72c81a894e259d54da4d185e3e452c3dea6f6853fc6542"
+      "bytes": 17458,
+      "sha256": "35fbe43accaaa9bfb4facabfdcc1ddcf2f868a7117c4f83dc408cfa48fea4a3b"
     },
     {
       "path": "class-links.js",
@@ -131,7 +115,7 @@
     {
       "path": "cloud.js",
       "bytes": 27804,
-      "sha256": "2ad2b1b65886ad981262fc319ef81278431cedca4cdd4be976d7312f6b331cb4"
+      "sha256": "f9100146db46fe1960008acfe5e8e33444c68cf135bfe28a6ac62af53e829564"
     },
     {
       "path": "config.js",
@@ -150,8 +134,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 28954,
-      "sha256": "1b48768f847c30e4cf80fcb6b4759d31ebff2a1476d47e5fbdbbf50655e64e61"
+      "bytes": 28215,
+      "sha256": "444a6259ee531f453526ad31278a25a3bcbaae6ffe6d168204f1d3b7f1710292"
     },
     {
       "path": "manifest.webmanifest",
@@ -160,8 +144,8 @@
     },
     {
       "path": "notifications.js",
-      "bytes": 2885,
-      "sha256": "87269a2bbc8c664a96332a7565aaf99aa4df91c4c2834d16a486f54bac0222c9"
+      "bytes": 2549,
+      "sha256": "9e045a801af737e35a4759b3a9d5e4bdbe3325571a468a09a4bee09bf76aa1e7"
     },
     {
       "path": "papers.js",
@@ -180,18 +164,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 42649,
-      "sha256": "70cbc8de788a461239cb296a41bd371ee81aa621f1ea738efd6d20061c04c16c"
+      "bytes": 41367,
+      "sha256": "19c9cfeb9c95dbc847d94dde4fcda463d657e8ec35b28ca0988e73e1cc1b74b8"
     },
     {
       "path": "sw.js",
-      "bytes": 1916,
-      "sha256": "c43f380b8c2d023b7d63027aecc16d0058a8253d8cb65f2b89ff5f24c67dc1a6"
+      "bytes": 1288,
+      "sha256": "1f77d852df81a8a22428eba9f7a56ef1feb1bdc1aca82b3ba75e671ab4f5e77d"
     },
     {
       "path": "updater.js",
-      "bytes": 11519,
-      "sha256": "ba34f8f3ab7110e74928107521c80c8944196b13194d41c8dbd612b678892099"
+      "bytes": 6329,
+      "sha256": "2fdce99870d4a09b9a6327ba705fbdbaf5f703eabab1ad7bb7a8d25f2520708a"
     },
     {
       "path": "app-icon-maskable-512.png",
