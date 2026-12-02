@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My A/L Marks — Analytics</title>
-  <link rel="stylesheet" href="style.css?v=81">
+  <link rel="stylesheet" href="style.css?v=93">
 <style>#nameField[hidden]{display:none!important}#nameSetup{width:min(420px,90vw);color:inherit}#nameSetup input{display:block;width:100%;margin:10px 0}#nameSetup button{margin:8px 4px 0 0}</style>
 <link rel="icon" type="image/png" href="app-icon-192.png?v=32">
 <link rel="manifest" href="manifest.webmanifest">
@@ -44,8 +44,8 @@ window.addEventListener('keydown', function(e) {
     <button class="ghost" id="partnerOpen">Study Partner</button><button class="ghost" id="accountOpen">Account Settings</button><button class="ghost" id="logoutAccount">Logout</button></header>
 
     <div id="dashboardView" data-mobile-view="overview">
-    <nav class="mobile-dashboard-nav" aria-label="Dashboard sections"><button type="button" data-dashboard-tab="overview" aria-pressed="true">Overview</button><button type="button" data-dashboard-tab="add" aria-pressed="false">Add result</button><button type="button" data-dashboard-tab="records" aria-pressed="false">Recent tests</button></nav>
-    <section class="intro">
+    <nav class="mobile-dashboard-nav" aria-label="Dashboard sections"><button type="button" data-dashboard-tab="overview" aria-pressed="true">Overview</button><button type="button" data-dashboard-tab="add" aria-pressed="false">Add result</button><button type="button" data-dashboard-tab="records" aria-pressed="false">Recent tests</button><button type="button" data-dashboard-tab="screen" aria-pressed="false">Screen time</button></nav>
+    <section class="glass screen-time-panel" aria-label="Screen time"><h3>Screen time</h3><p class="muted">Enter today's minutes from your phone settings. Saved on this device only.</p><strong id="stTotal">0h 0m</strong><form id="stForm"><div id="stRows"></div><label><input type="checkbox" id="stChecked"> I checked my Telegram class groups today</label><button type="submit">Save today</button></form><button type="button" id="stTest">Enable / test phone notification</button><p id="stStatus" role="status">Daily background reminders are not configured yet.</p><button type="button" id="stClear" class="ghost">Clear today's entries</button></section><section class="intro">
       <div><div class="eyebrow">YOUR PROGRESS, CLEARLY</div><h2>Small steps.<br><span>Visible progress.</span></h2><p>Track every test across your three A/L subjects.</p></div>
       <div class="exam-countdown glass"><div class="intro-mark">A/L <b>2027</b></div><div class="eyebrow">COUNTDOWN · 01 AUGUST 2027</div><div class="countdown-grid"><div><strong id="cd-days">00</strong><small>DAYS</small></div><div><strong id="cd-hours">00</strong><small>HOURS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTES</small></div><div><strong id="cd-seconds">00</strong><small>SECONDS</small></div></div></div>
     </section>
@@ -105,4 +105,4 @@ window.addEventListener('keydown', function(e) {
 <section class="account-section"><h3>Backup &amp; Restore</h3><div class="account-actions"><button id="backupJson" type="button">↓ Export JSON</button><button id="backupCsv" type="button">↓ Export CSV</button></div><label>Restore marks from JSON<input id="backupImport" type="file" accept=".json,application/json"></label><button id="backupRestore" type="button">Merge marks</button><p class="account-hint">Existing records are not overwritten. Keep backups private.</p></section>
 <section class="account-section"><label class="account-toggle"><span><strong>Offline access</strong><small>View saved marks without internet. Copies are stored on this device.</small></span><input type="checkbox" id="offlineEnabled" role="switch"><span class="account-track" aria-hidden="true"></span></label></section>
 <section class="account-section account-danger"><h3>Account management</h3><button id="allLogout" type="button">Logout all devices</button><button id="accountDelete" type="button">Delete my account</button><p class="account-hint">To delete your account, enter your current password under Security first.</p></section><p id="accountStatus" role="status" aria-live="polite"></p></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js?v=81"></script><script src="dialogs.js?v=81"></script><script src="cloud.js?v=81"></script><script src="updater.js?v=81"></script><script src="register-sw.js?v=81"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js?v=93"></script><script src="dialogs.js?v=93"></script><script src="cloud.js?v=93"></script><script src="updater.js?v=93"></script><script src="register-sw.js?v=93"></script></body></html>
