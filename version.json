@@ -1,0 +1,238 @@
+{
+  "version": 109,
+  "notes": "Quiz Centre, Weekly Olympiad and in-app PDF viewer with return navigation.",
+  "releases": [
+    {
+      "version": 45,
+      "notes": "Creator credits with responsive purple and cyan glow animations."
+    },
+    {
+      "version": 46,
+      "notes": "Email OTP verification, persistent sessions, login and logout UI, simplified marks entry."
+    },
+    {
+      "version": 47,
+      "notes": "Original static login design; V46 authentication and marks changes retained."
+    },
+    {
+      "version": 48,
+      "notes": "Red login failure message; original static design and email verification retained."
+    },
+    {
+      "version": 49,
+      "notes": "Replace native app alerts and confirmations with in-app dialogs."
+    },
+    {
+      "version": 50,
+      "notes": "Cumulative update manifest, missed release notes, startup and resume checks."
+    },
+    {
+      "version": 51,
+      "notes": "Email OTP password recovery with original login design."
+    },
+    {
+      "version": 60,
+      "notes": "Release candidate: account settings, opt-in offline read cache, marks backup/merge, verified downloads and reduced polling."
+    },
+    {
+      "version": 61,
+      "notes": "Account Settings premium styling, accessible offline switch and safe backdrop dismissal."
+    },
+    {
+      "version": 62,
+      "notes": "Optional Windows desktop installer; existing PWA retained."
+    },
+    {
+      "version": 63,
+      "notes": "Correct Windows installer URL and dark startup background; preserve existing accounts and PWA."
+    },
+    {
+      "version": 64,
+      "notes": "Maskable Android icon and hidden scrollbars; existing Windows installer and data unchanged."
+    },
+    {
+      "version": 66,
+      "notes": "Compact anchored notifications panel with clickable reminders and accessible icon controls."
+    },
+    {
+      "version": 68,
+      "notes": "Device-specific installation screen with one highlighted action and no browser bypass."
+    },
+    {
+      "version": 70,
+      "notes": "Versioned installer download and network-only installer cache protection."
+    },
+    {
+      "version": 73,
+      "notes": "Mobile WhatsApp and WhatsApp Business quick access; desktop unchanged."
+    },
+    {
+      "version": 76,
+      "notes": "Mobile WhatsApp and Telegram shortcuts with app selection; desktop unchanged."
+    },
+    {
+      "version": 77,
+      "notes": "Reduced tap highlight and rendering effects; mobile launcher no longer targets a WhatsApp chat on Android."
+    },
+    {
+      "version": 78,
+      "notes": "iOS launcher compatibility: direct Telegram launch, WhatsApp chooser, iPad detection. App URL schemes require device testing."
+    },
+    {
+      "version": 79,
+      "notes": "Remove Android MAIN launcher intents; use direct app schemes without explicit store fallback. Telegram uses system-selected handler. Device testing required."
+    },
+    {
+      "version": 80,
+      "notes": "Restore both mobile launch menus; package-targeted Android links with local fallback; iOS deep links. Device testing required; no installed-app detection."
+    },
+    {
+      "version": 81,
+      "notes": "Compact mobile dashboard tabs and desktop class website same-window fallback."
+    },
+    {
+      "version": 82,
+      "notes": "Smart paper sorting and manual release cache selection. Initial migration requires device testing."
+    },
+    {
+      "version": 83,
+      "notes": "Compact manual screen time, local daily Telegram check-in and notification test. Background scheduling not configured."
+    },
+    {
+      "version": 92,
+      "notes": "Official Android migration and native update notifications."
+    },
+    {
+      "version": 93,
+      "notes": "Restore original notification bell on Android and integrate native update notices."
+    },
+    {
+      "version": 94,
+      "notes": "Recover missing release cache and bypass PWA cache for native desktop-mode clients."
+    },
+    {
+      "version": 97,
+      "notes": "Clean PWA dashboard, study materials, daily in-app Telegram reminder."
+    },
+    {
+      "version": 98,
+      "notes": "Day Quiz, profile and partner icons, popup navigation and PDF layout."
+    },
+    {
+      "version": 99,
+      "notes": "Compact past papers, subject tabs, PDF library and smaller neon credits."
+    },
+    {
+      "version": 101,
+      "notes": "Verified recovery cache; ignore pre-V101 cached releases; retain manual updates after recovery."
+    },
+    {
+      "version": 103,
+      "notes": "ICT Sinhala and English medium PDF library; existing completion records retained."
+    },
+    {
+      "version": 107,
+      "notes": "PDF download recovery with visible direct save link and error status."
+    },
+    {
+      "version": 108,
+      "notes": "Open PDFs directly in the current window without a custom save popup; all subjects and Day Quiz."
+    },
+    {
+      "version": 109,
+      "notes": "Quiz Centre, Weekly Olympiad and in-app PDF viewer with return navigation."
+    }
+  ],
+  "files": [
+    {
+      "path": "app-icon-192.png",
+      "bytes": 20836,
+      "sha256": "14c9c9c8a4fabb722495f9be1ebe259b8f0845c015a88a2ede89e42b6876a87a"
+    },
+    {
+      "path": "app-icon-512.png",
+      "bytes": 37771,
+      "sha256": "8a1f8693ffbcd35961f417b398d9f9fe29660d28712a0dc07489ff7510414043"
+    },
+    {
+      "path": "app.js",
+      "bytes": 18559,
+      "sha256": "b3353b3789b04cca789b05644cbcea776033def0955d78d58efe8c1a047a3549"
+    },
+    {
+      "path": "class-links.js",
+      "bytes": 4492,
+      "sha256": "fccfbe3f7575d4cb2e680b0965dac1793884eb5950062e690a923d43207b4a32"
+    },
+    {
+      "path": "cloud.js",
+      "bytes": 32360,
+      "sha256": "5e128252a94c2827d4263ac0110e4cbf96b8a83267c70cbb9a028ef659e2a283"
+    },
+    {
+      "path": "config.js",
+      "bytes": 158,
+      "sha256": "2d0e668c94613a95ee5828f88ec6c7d9fc6527f630df4f3208bfd8d6999af225"
+    },
+    {
+      "path": "countdown.js",
+      "bytes": 903,
+      "sha256": "daf1f7a1e1062d0a63f79e3942c1663bb90f7844bfad0392dfc70dd47e18bbb1"
+    },
+    {
+      "path": "dialogs.js",
+      "bytes": 2558,
+      "sha256": "c142fb7200047f0835aa5f9b997b2da8957e6621673f771f215dd767d0659c9a"
+    },
+    {
+      "path": "index.html",
+      "bytes": 26711,
+      "sha256": "7239990c2dcc7007ef8e44a48714023908513bcec647ff61654bdb678dbf2714"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 604,
+      "sha256": "0690292c39e3b4e1daea00afe8dc7b8df45acde69eeb3029aa68bdea301e3f11"
+    },
+    {
+      "path": "notifications.js",
+      "bytes": 2733,
+      "sha256": "28445e278381254db5ee07be71117d2e92a2abf255f1c39a348749fd71476b3b"
+    },
+    {
+      "path": "papers.js",
+      "bytes": 11664,
+      "sha256": "d25617021366513c533640818cbf1807f9e1541397517627e73b46580e37bfaa"
+    },
+    {
+      "path": "register-sw.js",
+      "bytes": 139,
+      "sha256": "b8646c5b7c992e1bfc728a450830554dea3300bb0a6e0ad9ac407c74571de157"
+    },
+    {
+      "path": "report.js",
+      "bytes": 5606,
+      "sha256": "4448c1e1d91ff14a335a9fe3d5dc7a0ff3470a0e59ba99c80378aaa6f0764d25"
+    },
+    {
+      "path": "style.css",
+      "bytes": 46806,
+      "sha256": "26f2c9b7133cc49f9017916dcb513c80bdeaf0df4d0705f4f60b2cbfc2e46a0b"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 3515,
+      "sha256": "c3abcfc70e378b82f30dbf0109c31f5e51f7f2789fbe9f7d8d8a1c6cf4af89b8"
+    },
+    {
+      "path": "updater.js",
+      "bytes": 6985,
+      "sha256": "26279577f608c931360fc9d7b18c61e1c5f841dadb60e8816a1721df65be2f05"
+    },
+    {
+      "path": "app-icon-maskable-512.png",
+      "bytes": 47976,
+      "sha256": "176375977bd9e63387c551c1bf9d04c06bfb2ec5f755900bcf740fb27e87fe2a"
+    }
+  ]
+}
