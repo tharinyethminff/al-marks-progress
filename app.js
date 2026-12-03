@@ -5,7 +5,7 @@ let allMarks=[]; let editId=null;
 let pendingDeleteId = null;
 const $ = id => document.getElementById(id);
 const pct = m => m.max_marks ? (m.marks / m.max_marks) * 100 : 0;
-const fmt = n => `${n.toFixed(1).replace(/\.0$/, "")}%`;
+const fmt = n => `${n.toFixed(2).replace(/\.?0+$/, "")}%`;
 
 async function request(url, options={}) {
   const r = await fetch(url, { headers: { "Content-Type": "application/json" }, ...options });
@@ -36,13 +36,13 @@ function comparisonFor(mark, marks) {
  const previous=earlier.at(-1);
   if (!previous) return { emoji: "🌱", label: "First result", kind: "first", delta: null };
   const delta = pct(mark) - pct(previous);
-  if (delta > 0.05) return { emoji: "🎉", label: `Up ${delta.toFixed(1)}%`, kind: "up", delta };
+  if (delta > 0.05) return { emoji: "🎉", label: `Up ${delta.toFixed(2)}%`, kind: "up", delta };
   if (delta < -0.05) {
     const drop = Math.abs(delta);
-    if (drop < 5) return { emoji: "😕", label: `Down ${drop.toFixed(1)}%`, kind: "small-drop", delta };
-    if (drop < 10) return { emoji: "😟", label: `Down ${drop.toFixed(1)}%`, kind: "medium-drop", delta };
-    if (drop < 20) return { emoji: "😢", label: `Down ${drop.toFixed(1)}%`, kind: "large-drop", delta };
-    return { emoji: "😭", label: `Down ${drop.toFixed(1)}%`, kind: "big-drop", delta };
+    if (drop < 5) return { emoji: "😕", label: `Down ${drop.toFixed(2)}%`, kind: "small-drop", delta };
+    if (drop < 10) return { emoji: "😟", label: `Down ${drop.toFixed(2)}%`, kind: "medium-drop", delta };
+    if (drop < 20) return { emoji: "😢", label: `Down ${drop.toFixed(2)}%`, kind: "large-drop", delta };
+    return { emoji: "😭", label: `Down ${drop.toFixed(2)}%`, kind: "big-drop", delta };
   }
   return { emoji: "🙂", label: "Steady", kind: "same", delta: 0 };
 }
@@ -84,7 +84,7 @@ function drawChart(marks) {
   $("emptyState").style.display=marks.length?"none":"grid";
   const labels=[...new Set(marks.slice().sort(paperOrder).map(m=>m.exam_date+" · "+m.exam_name))];
   const datasets=subjects.filter(s=>$("subjectFilter").value==="All subjects"||s===$("subjectFilter").value).map(s=>({
-    label:s,data:labels.map(label=>{const m=marks.find(x=>(x.exam_date+" · "+x.exam_name)===label&&x.subject===s);return m?Number(pct(m).toFixed(1)):null;}),
+    label:s,data:labels.map(label=>{const m=marks.find(x=>(x.exam_date+" · "+x.exam_name)===label&&x.subject===s);return m?Number(pct(m).toFixed(2)):null;}),
     borderColor:colors[s],backgroundColor:colors[s]+"18",borderWidth:2.5,tension:.38,spanGaps:true,
     pointRadius:5,pointHoverRadius:7,pointBackgroundColor:"#11172a",pointBorderColor:colors[s],pointBorderWidth:2,fill:false
   }));
@@ -132,7 +132,7 @@ function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=i
 $("cancelEdit").onclick=()=>{resetEdit();$("examName").value="";$("marks").value="";};
 $("subjectFilter").onchange=()=>render(allMarks);
 async function refreshBackup(){try{const b=await request("/api/backup-status");$("backupStatus").textContent=b.last?"Saved: "+new Date(b.last).toLocaleString():"Cloud account storage";}catch(e){$("backupStatus").textContent="Backup status unavailable";}}
-function renderExtras(ms){const groups=subjects.map(s=>ms.filter(m=>m.subject===s).sort(paperOrder));const scores=ms.map(pct);const changes=ms.map(m=>comparisonFor(m,ms).delta).filter(x=>x!==null);const latest=ms.slice().sort(dateOrder).at(-1);const recent=latest?comparisonFor(latest,ms).delta:null;$("highest").textContent=scores.length?fmt(Math.max(...scores)):"—";$("improvement").textContent=recent==null?"—":`${recent>0?"+":""}${recent.toFixed(1)} pp`;$("targets").innerHTML=groups.map((g,i)=>{const a=g.length?g.reduce((sum,m)=>sum+pct(m),0)/g.length:null;return `<div><strong>${subjects[i]}</strong><p>${a===null?"No results":fmt(a)} / 90%</p><div class="target-track"><i style="width:${Math.min(100,(a||0)/90*100)}%;background:${colors[subjects[i]]}"></i></div><small>${a===null?"Add a result":a>=90?"Target reached!":(90-a).toFixed(1)+" percentage points to target"}</small></div>`}).join("");const badges=[["🌱","First Step","Record one test",ms.length>=1],["🔥","Great Improvement","Improve by 10 points",changes.some(x=>x>=10)],["🏆","Personal Best","Improve a previous best",groups.some(g=>g.some((m,i)=>i>0&&pct(m)>Math.max(...g.slice(0,i).map(pct))))],["🥉","Paper Challenger","25 tests",ms.length>=25],["🥈","Paper Master","50 tests",ms.length>=50],["💎","Target Achieved","Score 90%",scores.some(x=>x>=90)],["⭐","75% Club","Score 75%",scores.some(x=>x>=75)],["🌟","90% Club","Three scores of 90%",scores.filter(x=>x>=90).length>=3],["🎯","Triple Target","90% in each subject",groups.every(g=>g.some(m=>pct(m)>=90))],["🌈","Comeback","Improve after a drop",groups.some(g=>g.some((m,i)=>i>=2&&pct(g[i-1])<pct(g[i-2])&&pct(m)>pct(g[i-1])))],["📈","Consistent Progress","Three rising results",groups.some(g=>g.some((m,i)=>i>=2&&pct(m)>pct(g[i-1])&&pct(g[i-1])>pct(g[i-2])))],["🥇","Paper Champion","75 tests",ms.length>=75],["✨","Perfect Score","Score 100%",scores.includes(100)],["🧩","All Subjects","Record every subject",groups.every(g=>g.length)],["🚀","Ten Tests","Record 10 tests",ms.length>=10]];for(const subject of subjects)for(const level of [40,50]){const name=subject+" — "+level+"% Milestone";badges.push([level===40?"🥉":"🥈",name,"Congratulations! Reach "+level+"%",!!milestoneDates[name]||ms.some(m=>m.subject===subject&&pct(m)>=level)]);}renderBadges(badges); }
+function renderExtras(ms){const groups=subjects.map(s=>ms.filter(m=>m.subject===s).sort(paperOrder));const scores=ms.map(pct);const changes=ms.map(m=>comparisonFor(m,ms).delta).filter(x=>x!==null);const latest=ms.slice().sort(dateOrder).at(-1);const recent=latest?comparisonFor(latest,ms).delta:null;$("highest").textContent=scores.length?fmt(Math.max(...scores)):"—";$("improvement").textContent=recent==null?"—":`${recent>0?"+":""}${recent.toFixed(2)} pp`;$("targets").innerHTML=groups.map((g,i)=>{const a=g.length?g.reduce((sum,m)=>sum+pct(m),0)/g.length:null;return `<div><strong>${subjects[i]}</strong><p>${a===null?"No results":fmt(a)} / 90%</p><div class="target-track"><i style="width:${Math.min(100,(a||0)/90*100)}%;background:${colors[subjects[i]]}"></i></div><small>${a===null?"Add a result":a>=90?"Target reached!":(90-a).toFixed(2)+" percentage points to target"}</small></div>`}).join("");const badges=[["🌱","First Step","Record one test",ms.length>=1],["🔥","Great Improvement","Improve by 10 points",changes.some(x=>x>=10)],["🏆","Personal Best","Improve a previous best",groups.some(g=>g.some((m,i)=>i>0&&pct(m)>Math.max(...g.slice(0,i).map(pct))))],["🥉","Paper Challenger","25 tests",ms.length>=25],["🥈","Paper Master","50 tests",ms.length>=50],["💎","Target Achieved","Score 90%",scores.some(x=>x>=90)],["⭐","75% Club","Score 75%",scores.some(x=>x>=75)],["🌟","90% Club","Three scores of 90%",scores.filter(x=>x>=90).length>=3],["🎯","Triple Target","90% in each subject",groups.every(g=>g.some(m=>pct(m)>=90))],["🌈","Comeback","Improve after a drop",groups.some(g=>g.some((m,i)=>i>=2&&pct(g[i-1])<pct(g[i-2])&&pct(m)>pct(g[i-1])))],["📈","Consistent Progress","Three rising results",groups.some(g=>g.some((m,i)=>i>=2&&pct(m)>pct(g[i-1])&&pct(g[i-1])>pct(g[i-2])))],["🥇","Paper Champion","75 tests",ms.length>=75],["✨","Perfect Score","Score 100%",scores.includes(100)],["🧩","All Subjects","Record every subject",groups.every(g=>g.length)],["🚀","Ten Tests","Record 10 tests",ms.length>=10]];for(const subject of subjects)for(const level of [40,50]){const name=subject+" — "+level+"% Milestone";badges.push([level===40?"🥉":"🥈",name,"Congratulations! Reach "+level+"%",!!milestoneDates[name]||ms.some(m=>m.subject===subject&&pct(m)>=level)]);}renderBadges(badges); }
 let previousBadges=null;
 function renderBadges(badges){
   const count=badges.filter(b=>b[3]).length;

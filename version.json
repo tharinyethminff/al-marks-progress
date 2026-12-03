@@ -1,6 +1,6 @@
 {
-  "version": 110,
-  "notes": "Verified cache refresh and startup/resume worker checks.",
+  "version": 111,
+  "notes": "Decimal marks input, validation and two-decimal display.",
   "releases": [
     {
       "version": 45,
@@ -145,6 +145,10 @@
     {
       "version": 110,
       "notes": "Verified cache refresh and startup/resume worker checks."
+    },
+    {
+      "version": 111,
+      "notes": "Decimal marks input, validation and two-decimal display."
     }
   ],
   "files": [
@@ -160,8 +164,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 18559,
-      "sha256": "b3353b3789b04cca789b05644cbcea776033def0955d78d58efe8c1a047a3549"
+      "bytes": 18561,
+      "sha256": "26908d2b7db10df3a3f79f5b0a34b367b5e87b0a740446dcbd43e7c88c008501"
     },
     {
       "path": "class-links.js",
@@ -170,8 +174,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 32360,
-      "sha256": "5e128252a94c2827d4263ac0110e4cbf96b8a83267c70cbb9a028ef659e2a283"
+      "bytes": 32561,
+      "sha256": "0968fe873f46dea8c2cb2a014e0e0383604d1853c36b083046db4afe2f487cb9"
     },
     {
       "path": "config.js",
@@ -190,8 +194,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26724,
-      "sha256": "1633ea1ab4a118fb22a1c18d6a983314398bd5fefb69ee8698acb24c0cb016f6"
+      "bytes": 26747,
+      "sha256": "9caeb42b350c9b6371b81686b2fc5489a6b1ea2ec2af8ced3b4c94e91e25bf73"
     },
     {
       "path": "manifest.webmanifest",
@@ -216,7 +220,7 @@
     {
       "path": "report.js",
       "bytes": 5606,
-      "sha256": "4448c1e1d91ff14a335a9fe3d5dc7a0ff3470a0e59ba99c80378aaa6f0764d25"
+      "sha256": "fb163263e46ba71953718214a23a04545901314241faa7112fd54a76e13a3ef3"
     },
     {
       "path": "style.css",
@@ -226,12 +230,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "c971fbf8168fb04d0357dd136e369342e9a6af60b3904ba7883a16a5c968e898"
+      "sha256": "bee0dc448139336b7ac4848467582d1fac19a6b9e30d27f0d726c6ed5704328b"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "738a38f40faa7768b8fee6ce3d0f935224fb04de43d1642dd6aec3278eb5f557"
+      "sha256": "527aad9db818e3700070fa85b4f038d0bc889b9f600a6e36d9a71fe36c78acda"
     },
     {
       "path": "app-icon-maskable-512.png",
