@@ -1,6 +1,6 @@
 {
-  "version": 111,
-  "notes": "Decimal marks input, validation and two-decimal display.",
+  "version": 112,
+  "notes": "Mobile horizontal graph scrolling with readable paper spacing.",
   "releases": [
     {
       "version": 45,
@@ -149,6 +149,10 @@
     {
       "version": 111,
       "notes": "Decimal marks input, validation and two-decimal display."
+    },
+    {
+      "version": 112,
+      "notes": "Mobile horizontal graph scrolling with readable paper spacing."
     }
   ],
   "files": [
@@ -164,8 +168,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 18561,
-      "sha256": "26908d2b7db10df3a3f79f5b0a34b367b5e87b0a740446dcbd43e7c88c008501"
+      "bytes": 19240,
+      "sha256": "50c0c74e6e98441d72776b21489d41e16eaf110e4e243f47fafb7e883306b95d"
     },
     {
       "path": "class-links.js",
@@ -175,7 +179,7 @@
     {
       "path": "cloud.js",
       "bytes": 32561,
-      "sha256": "0968fe873f46dea8c2cb2a014e0e0383604d1853c36b083046db4afe2f487cb9"
+      "sha256": "32a104b67d01120ad90f08d2bcb723f700702590fe1a5ef783ab086e1a6f5f0d"
     },
     {
       "path": "config.js",
@@ -194,8 +198,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26747,
-      "sha256": "9caeb42b350c9b6371b81686b2fc5489a6b1ea2ec2af8ced3b4c94e91e25bf73"
+      "bytes": 26966,
+      "sha256": "d9d6d22da90b2361a6dc4d63409ae7973c48ec352bb436555c8245dc9c91ea11"
     },
     {
       "path": "manifest.webmanifest",
@@ -224,18 +228,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 46806,
-      "sha256": "26f2c9b7133cc49f9017916dcb513c80bdeaf0df4d0705f4f60b2cbfc2e46a0b"
+      "bytes": 47400,
+      "sha256": "c46a7bad467503977cb45e63666fb501db081280fb57c662d7204b7c75adf5f3"
     },
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "bee0dc448139336b7ac4848467582d1fac19a6b9e30d27f0d726c6ed5704328b"
+      "sha256": "fdf80c4b5d5966d17c93b54145f46184d16336ce77e6d32b93a620c26a52ac22"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "527aad9db818e3700070fa85b4f038d0bc889b9f600a6e36d9a71fe36c78acda"
+      "sha256": "baa3cc65596e953750538100297f08d9131fe9887d6b34e101edef4d3517a512"
     },
     {
       "path": "app-icon-maskable-512.png",

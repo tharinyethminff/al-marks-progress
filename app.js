@@ -80,6 +80,19 @@ function render(marks) {
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 const neonGraph = {id:"neonGraph",beforeDatasetDraw(chart,args){const c=chart.ctx;c.save();c.shadowColor=chart.data.datasets[args.index].borderColor;c.shadowBlur=12;},afterDatasetDraw(chart){chart.ctx.restore();},afterDatasetsDraw(chart){const c=chart.ctx;const used=[];c.save();c.font="bold 11px system-ui";c.textAlign="center";c.textBaseline="bottom";chart.data.datasets.forEach((d,i)=>{if(!chart.isDatasetVisible(i))return;const points=chart.getDatasetMeta(i).data;points.forEach((p,j)=>{if(d.data[j]==null||p.skip)return;const label=d.data[j]+"%";const w=c.measureText(label).width;let x=Math.max(chart.chartArea.left+w/2,Math.min(chart.chartArea.right-w/2,p.x)),y=p.y-9; if(y<chart.chartArea.top+13)y=p.y+23;const box=[x-w/2-3,y-13,x+w/2+3,y+2];if(used.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1]))return;used.push(box);c.fillStyle=d.borderColor;c.strokeStyle="#101827";c.lineWidth=3;c.strokeText(label,x,y);c.fillText(label,x,y);});});c.restore();}};
+const chartMobile = window.matchMedia('(max-width:760px)');
+function sizeProgressGraph(count) {
+  const track = $('chartTrack'), scroll = $('chartScroll');
+  const width = count > 1 ? 64 + (count - 1) * 105 : 0;
+  track.style.setProperty('--paper-width', width + 'px');
+  $('chartSwipeHint').hidden = !chartMobile.matches || width <= scroll.clientWidth;
+}
+chartMobile.addEventListener('change', () => {
+  if (chart) { sizeProgressGraph(chart.data.labels.length); chart.resize(); }
+});
+if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => {
+  if (chart) sizeProgressGraph(chart.data.labels.length);
+}).observe($('chartScroll'));
 function drawChart(marks) {
   $("emptyState").style.display=marks.length?"none":"grid";
   const labels=[...new Set(marks.slice().sort(paperOrder).map(m=>m.exam_date+" · "+m.exam_name))];
@@ -89,6 +102,7 @@ function drawChart(marks) {
     pointRadius:5,pointHoverRadius:7,pointBackgroundColor:"#11172a",pointBorderColor:colors[s],pointBorderWidth:2,fill:false
   }));
   if(chart)chart.destroy();
+  sizeProgressGraph(labels.length);
   chart=new Chart($("progressChart"),{type:"line",data:{labels,datasets},plugins:[neonGraph],options:{layout:{padding:{top:22,right:12}},
     responsive:true,maintainAspectRatio:false,animation:{duration:1100,easing:"easeOutQuart"},transitions:{active:{animation:{duration:250}}},interaction:{mode:"index",intersect:false},
     plugins:{legend:{display:false},tooltip:{backgroundColor:"#171d33",borderColor:"#ffffff20",borderWidth:1,padding:12,titleColor:"#fff",bodyColor:"#d5dcf5",callbacks:{label:c=>` ${c.dataset.label}: ${c.parsed.y}%`}}},
