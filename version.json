@@ -1,6 +1,6 @@
 {
-  "version": 97,
-  "notes": "Clean PWA dashboard, study materials, daily in-app Telegram reminder.",
+  "version": 98,
+  "notes": "Day Quiz, profile and partner icons, popup navigation and PDF layout.",
   "releases": [
     {
       "version": 45,
@@ -113,6 +113,10 @@
     {
       "version": 97,
       "notes": "Clean PWA dashboard, study materials, daily in-app Telegram reminder."
+    },
+    {
+      "version": 98,
+      "notes": "Day Quiz, profile and partner icons, popup navigation and PDF layout."
     }
   ],
   "files": [
@@ -133,13 +137,13 @@
     },
     {
       "path": "class-links.js",
-      "bytes": 4808,
-      "sha256": "e6bbca2ad30070c5e3bf576eb51adae898cceb462eb1771c14d9599ea8287d35"
+      "bytes": 4492,
+      "sha256": "fccfbe3f7575d4cb2e680b0965dac1793884eb5950062e690a923d43207b4a32"
     },
     {
       "path": "cloud.js",
-      "bytes": 29289,
-      "sha256": "67e18963ed67ef740979e558b40e9abace8b3247ba6ef30e8e1ecc65f93096fc"
+      "bytes": 29936,
+      "sha256": "d184df7885578a4c6a022188df4064c08cceb3e27c03db9882ba0be94de866c4"
     },
     {
       "path": "config.js",
@@ -153,13 +157,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 1042,
-      "sha256": "cb22e57dbbb0c3c65e76aa9eaa54efe649e840094674b4b1e55fe31f0e94b69c"
+      "bytes": 2558,
+      "sha256": "c142fb7200047f0835aa5f9b997b2da8957e6621673f771f215dd767d0659c9a"
     },
     {
       "path": "index.html",
-      "bytes": 26039,
-      "sha256": "c6d56691cd107d3b6c4ec956710aeb6dce57d6e2c48782d0f8373c0801383abe"
+      "bytes": 26713,
+      "sha256": "6dfa70daa96b28e09ac3c54164257b223a110b48ebb7b3a8c684c3645163bbce"
     },
     {
       "path": "manifest.webmanifest",
@@ -188,8 +192,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 41414,
-      "sha256": "1545b1275cba4b1e24fe6bf0ee59998c61bb44ab21d011e8950a85e60d13b563"
+      "bytes": 43650,
+      "sha256": "e5087a4b1051b7b79f853d27fd6278074642080f860821e6050e83af92efe150"
     },
     {
       "path": "sw.js",
@@ -199,7 +203,7 @@
     {
       "path": "updater.js",
       "bytes": 6982,
-      "sha256": "d7d46c9d83c841808d4c6faf3ebbfa60f2d9df66eb78b70f9ae75318d6cf0e3e"
+      "sha256": "68412e3e41e220b1a680b55c7f2ee689a9ff2b6474e96bb8fe7dc8db6474f823"
     },
     {
       "path": "app-icon-maskable-512.png",
