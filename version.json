@@ -1,6 +1,6 @@
 {
-  "version": 103,
-  "notes": "ICT Sinhala and English medium PDF library; existing completion records retained.",
+  "version": 107,
+  "notes": "PDF download recovery with visible direct save link and error status.",
   "releases": [
     {
       "version": 45,
@@ -129,6 +129,10 @@
     {
       "version": 103,
       "notes": "ICT Sinhala and English medium PDF library; existing completion records retained."
+    },
+    {
+      "version": 107,
+      "notes": "PDF download recovery with visible direct save link and error status."
     }
   ],
   "files": [
@@ -154,8 +158,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 30373,
-      "sha256": "7cfba7c5532c66150b665225ddb5b45ff49f7a889821c2ec0ae6c51472693d97"
+      "bytes": 31321,
+      "sha256": "c93f466ccd1e1fe89d10e26a4fdb52419a0a68b0ab4bec99de246af08db67988"
     },
     {
       "path": "config.js",
@@ -175,7 +179,7 @@
     {
       "path": "index.html",
       "bytes": 26719,
-      "sha256": "109860eb625295251b0649d8fceb87b579b8e62d7d7b73d9b60676fb5fbfe089"
+      "sha256": "4ac4cd067730d659618b72ebfa3a1e6f3e5ef218245f89edfa7f36c077f1b3bb"
     },
     {
       "path": "manifest.webmanifest",
@@ -215,7 +219,7 @@
     {
       "path": "updater.js",
       "bytes": 6985,
-      "sha256": "ef48ff2e0c98e3da41afc082def56c46d38700249313256c47e7c81a58df8fbb"
+      "sha256": "0ee06e134052efe0ed01716de19ced7c661df69d0b88f85fb809a66334094f28"
     },
     {
       "path": "app-icon-maskable-512.png",
