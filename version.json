@@ -1,6 +1,6 @@
 {
-  "version": 107,
-  "notes": "PDF download recovery with visible direct save link and error status.",
+  "version": 108,
+  "notes": "Open PDFs directly in the current window without a custom save popup; all subjects and Day Quiz.",
   "releases": [
     {
       "version": 45,
@@ -133,6 +133,10 @@
     {
       "version": 107,
       "notes": "PDF download recovery with visible direct save link and error status."
+    },
+    {
+      "version": 108,
+      "notes": "Open PDFs directly in the current window without a custom save popup; all subjects and Day Quiz."
     }
   ],
   "files": [
@@ -158,8 +162,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 31321,
-      "sha256": "c93f466ccd1e1fe89d10e26a4fdb52419a0a68b0ab4bec99de246af08db67988"
+      "bytes": 30319,
+      "sha256": "7eaf031eaf5f2f69a14001b42460860b9633a94decf326ed0d76651e2bdbc833"
     },
     {
       "path": "config.js",
@@ -179,7 +183,7 @@
     {
       "path": "index.html",
       "bytes": 26719,
-      "sha256": "4ac4cd067730d659618b72ebfa3a1e6f3e5ef218245f89edfa7f36c077f1b3bb"
+      "sha256": "28ba167b6e59ae3ed13db8b7c83bda4d202ebe0fc3dee80844124e1c33bb32b6"
     },
     {
       "path": "manifest.webmanifest",
@@ -219,7 +223,7 @@
     {
       "path": "updater.js",
       "bytes": 6985,
-      "sha256": "0ee06e134052efe0ed01716de19ced7c661df69d0b88f85fb809a66334094f28"
+      "sha256": "a494502e32a6115e9fb254784a60582a28d92ce90c71487e415a1c311491bbf0"
     },
     {
       "path": "app-icon-maskable-512.png",
