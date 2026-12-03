@@ -1,6 +1,6 @@
 {
-  "version": 99,
-  "notes": "Compact past papers, subject tabs, PDF library and smaller neon credits.",
+  "version": 101,
+  "notes": "Verified recovery cache; ignore pre-V101 cached releases; retain manual updates after recovery.",
   "releases": [
     {
       "version": 45,
@@ -121,6 +121,10 @@
     {
       "version": 99,
       "notes": "Compact past papers, subject tabs, PDF library and smaller neon credits."
+    },
+    {
+      "version": 101,
+      "notes": "Verified recovery cache; ignore pre-V101 cached releases; retain manual updates after recovery."
     }
   ],
   "files": [
@@ -166,8 +170,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26713,
-      "sha256": "065f062a3c453bdee781d636b5dfd2f926ac8d237faec25e50cd1fd8c36fa2a5"
+      "bytes": 26719,
+      "sha256": "b271053910eb8589d6826edef97a7cf12db655b515597b501c78459f6ec3fc19"
     },
     {
       "path": "manifest.webmanifest",
@@ -201,13 +205,13 @@
     },
     {
       "path": "sw.js",
-      "bytes": 2045,
-      "sha256": "5166e749c4ed9590d299076af10a02458e5b6b986810bc5841f43a0e07ccb1d1"
+      "bytes": 3410,
+      "sha256": "8c18ee9d3d89fd822a0e85834716682efc1afc57afe44c16eadfa42102d4f5fa"
     },
     {
       "path": "updater.js",
-      "bytes": 6982,
-      "sha256": "26ee356859c81cc7ed9359c8d58a0de03aeeab6e48239ced99079ccc6be8f2f8"
+      "bytes": 6985,
+      "sha256": "c50ebf0101393665b635d90f76b2cd05b956989fc1d4ce778e47bb44dbe53208"
     },
     {
       "path": "app-icon-maskable-512.png",
