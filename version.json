@@ -1,6 +1,6 @@
 {
-  "version": 109,
-  "notes": "Quiz Centre, Weekly Olympiad and in-app PDF viewer with return navigation.",
+  "version": 110,
+  "notes": "Verified cache refresh and startup/resume worker checks.",
   "releases": [
     {
       "version": 45,
@@ -141,6 +141,10 @@
     {
       "version": 109,
       "notes": "Quiz Centre, Weekly Olympiad and in-app PDF viewer with return navigation."
+    },
+    {
+      "version": 110,
+      "notes": "Verified cache refresh and startup/resume worker checks."
     }
   ],
   "files": [
@@ -186,8 +190,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26711,
-      "sha256": "7239990c2dcc7007ef8e44a48714023908513bcec647ff61654bdb678dbf2714"
+      "bytes": 26724,
+      "sha256": "1633ea1ab4a118fb22a1c18d6a983314398bd5fefb69ee8698acb24c0cb016f6"
     },
     {
       "path": "manifest.webmanifest",
@@ -206,8 +210,8 @@
     },
     {
       "path": "register-sw.js",
-      "bytes": 139,
-      "sha256": "b8646c5b7c992e1bfc728a450830554dea3300bb0a6e0ad9ac407c74571de157"
+      "bytes": 566,
+      "sha256": "14c6bd1f49f6766f8ea0d90992a4f5e955b24a58c031fd6e009b392217c266f9"
     },
     {
       "path": "report.js",
@@ -221,13 +225,13 @@
     },
     {
       "path": "sw.js",
-      "bytes": 3515,
-      "sha256": "c3abcfc70e378b82f30dbf0109c31f5e51f7f2789fbe9f7d8d8a1c6cf4af89b8"
+      "bytes": 3555,
+      "sha256": "c971fbf8168fb04d0357dd136e369342e9a6af60b3904ba7883a16a5c968e898"
     },
     {
       "path": "updater.js",
-      "bytes": 6985,
-      "sha256": "26279577f608c931360fc9d7b18c61e1c5f841dadb60e8816a1721df65be2f05"
+      "bytes": 7053,
+      "sha256": "738a38f40faa7768b8fee6ce3d0f935224fb04de43d1642dd6aec3278eb5f557"
     },
     {
       "path": "app-icon-maskable-512.png",
