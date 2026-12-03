@@ -1,6 +1,6 @@
 {
-  "version": 101,
-  "notes": "Verified recovery cache; ignore pre-V101 cached releases; retain manual updates after recovery.",
+  "version": 103,
+  "notes": "ICT Sinhala and English medium PDF library; existing completion records retained.",
   "releases": [
     {
       "version": 45,
@@ -125,6 +125,10 @@
     {
       "version": 101,
       "notes": "Verified recovery cache; ignore pre-V101 cached releases; retain manual updates after recovery."
+    },
+    {
+      "version": 103,
+      "notes": "ICT Sinhala and English medium PDF library; existing completion records retained."
     }
   ],
   "files": [
@@ -150,8 +154,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 30366,
-      "sha256": "5801c69e0c572b584cad9fd7b547d6bb2d12a85152ffe5228b9f1f9b82cf7c00"
+      "bytes": 30373,
+      "sha256": "7cfba7c5532c66150b665225ddb5b45ff49f7a889821c2ec0ae6c51472693d97"
     },
     {
       "path": "config.js",
@@ -171,7 +175,7 @@
     {
       "path": "index.html",
       "bytes": 26719,
-      "sha256": "b271053910eb8589d6826edef97a7cf12db655b515597b501c78459f6ec3fc19"
+      "sha256": "109860eb625295251b0649d8fceb87b579b8e62d7d7b73d9b60676fb5fbfe089"
     },
     {
       "path": "manifest.webmanifest",
@@ -185,8 +189,8 @@
     },
     {
       "path": "papers.js",
-      "bytes": 10640,
-      "sha256": "b00584e5aee7ebfeb792548df6335d7ec5ee8428816164a0f41cf2a834fc0c5d"
+      "bytes": 11664,
+      "sha256": "d25617021366513c533640818cbf1807f9e1541397517627e73b46580e37bfaa"
     },
     {
       "path": "register-sw.js",
@@ -200,18 +204,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 44739,
-      "sha256": "5bab3d2f6df838b5eb28a6a641cd35081f8ab2ebb9966c9688e2e8f99e93d931"
+      "bytes": 45716,
+      "sha256": "24014e93c63e8ef598dca2ae9d8757c59a8ffb08c538598ca876a67ea443b91c"
     },
     {
       "path": "sw.js",
-      "bytes": 3410,
-      "sha256": "8c18ee9d3d89fd822a0e85834716682efc1afc57afe44c16eadfa42102d4f5fa"
+      "bytes": 3515,
+      "sha256": "c3abcfc70e378b82f30dbf0109c31f5e51f7f2789fbe9f7d8d8a1c6cf4af89b8"
     },
     {
       "path": "updater.js",
       "bytes": 6985,
-      "sha256": "c50ebf0101393665b635d90f76b2cd05b956989fc1d4ce778e47bb44dbe53208"
+      "sha256": "ef48ff2e0c98e3da41afc082def56c46d38700249313256c47e7c81a58df8fbb"
     },
     {
       "path": "app-icon-maskable-512.png",
