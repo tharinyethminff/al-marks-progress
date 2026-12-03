@@ -1,6 +1,6 @@
 {
-  "version": 98,
-  "notes": "Day Quiz, profile and partner icons, popup navigation and PDF layout.",
+  "version": 99,
+  "notes": "Compact past papers, subject tabs, PDF library and smaller neon credits.",
   "releases": [
     {
       "version": 45,
@@ -117,6 +117,10 @@
     {
       "version": 98,
       "notes": "Day Quiz, profile and partner icons, popup navigation and PDF layout."
+    },
+    {
+      "version": 99,
+      "notes": "Compact past papers, subject tabs, PDF library and smaller neon credits."
     }
   ],
   "files": [
@@ -142,8 +146,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 29936,
-      "sha256": "d184df7885578a4c6a022188df4064c08cceb3e27c03db9882ba0be94de866c4"
+      "bytes": 30366,
+      "sha256": "5801c69e0c572b584cad9fd7b547d6bb2d12a85152ffe5228b9f1f9b82cf7c00"
     },
     {
       "path": "config.js",
@@ -163,7 +167,7 @@
     {
       "path": "index.html",
       "bytes": 26713,
-      "sha256": "6dfa70daa96b28e09ac3c54164257b223a110b48ebb7b3a8c684c3645163bbce"
+      "sha256": "065f062a3c453bdee781d636b5dfd2f926ac8d237faec25e50cd1fd8c36fa2a5"
     },
     {
       "path": "manifest.webmanifest",
@@ -177,8 +181,8 @@
     },
     {
       "path": "papers.js",
-      "bytes": 9977,
-      "sha256": "95eb891fb6f1332a09cb0b4a3b0e0dfd09a2c32fcab239fecd6e6c4a0dc3b0c4"
+      "bytes": 10640,
+      "sha256": "b00584e5aee7ebfeb792548df6335d7ec5ee8428816164a0f41cf2a834fc0c5d"
     },
     {
       "path": "register-sw.js",
@@ -192,8 +196,8 @@
     },
     {
       "path": "style.css",
-      "bytes": 43650,
-      "sha256": "e5087a4b1051b7b79f853d27fd6278074642080f860821e6050e83af92efe150"
+      "bytes": 44739,
+      "sha256": "5bab3d2f6df838b5eb28a6a641cd35081f8ab2ebb9966c9688e2e8f99e93d931"
     },
     {
       "path": "sw.js",
@@ -203,7 +207,7 @@
     {
       "path": "updater.js",
       "bytes": 6982,
-      "sha256": "68412e3e41e220b1a680b55c7f2ee689a9ff2b6474e96bb8fe7dc8db6474f823"
+      "sha256": "26ee356859c81cc7ed9359c8d58a0de03aeeab6e48239ced99079ccc6be8f2f8"
     },
     {
       "path": "app-icon-maskable-512.png",
