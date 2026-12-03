@@ -1,6 +1,6 @@
 {
-  "version": 94,
-  "notes": "Recover missing release cache and bypass PWA cache for native desktop-mode clients.",
+  "version": 97,
+  "notes": "Clean PWA dashboard, study materials, daily in-app Telegram reminder.",
   "releases": [
     {
       "version": 45,
@@ -109,6 +109,10 @@
     {
       "version": 94,
       "notes": "Recover missing release cache and bypass PWA cache for native desktop-mode clients."
+    },
+    {
+      "version": 97,
+      "notes": "Clean PWA dashboard, study materials, daily in-app Telegram reminder."
     }
   ],
   "files": [
@@ -124,8 +128,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 21720,
-      "sha256": "fd0262e7bcef2b59dd72c81a894e259d54da4d185e3e452c3dea6f6853fc6542"
+      "bytes": 18559,
+      "sha256": "b3353b3789b04cca789b05644cbcea776033def0955d78d58efe8c1a047a3549"
     },
     {
       "path": "class-links.js",
@@ -134,8 +138,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 27804,
-      "sha256": "a6822119d718848af9a3568dfb782a9c8e97dbff1a0980906bd93df38644b57c"
+      "bytes": 29289,
+      "sha256": "67e18963ed67ef740979e558b40e9abace8b3247ba6ef30e8e1ecc65f93096fc"
     },
     {
       "path": "config.js",
@@ -149,13 +153,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 3486,
-      "sha256": "6711a04ba76061fff902a6d8d4549f66fbdaab0e01bc2d58fdbfea4bdf2957ab"
+      "bytes": 1042,
+      "sha256": "cb22e57dbbb0c3c65e76aa9eaa54efe649e840094674b4b1e55fe31f0e94b69c"
     },
     {
       "path": "index.html",
-      "bytes": 28954,
-      "sha256": "d680786f703f937a069802f1cff2044e68ce1f6f0030452e085594cf5ce55a13"
+      "bytes": 26039,
+      "sha256": "c6d56691cd107d3b6c4ec956710aeb6dce57d6e2c48782d0f8373c0801383abe"
     },
     {
       "path": "manifest.webmanifest",
@@ -164,8 +168,8 @@
     },
     {
       "path": "notifications.js",
-      "bytes": 2885,
-      "sha256": "87269a2bbc8c664a96332a7565aaf99aa4df91c4c2834d16a486f54bac0222c9"
+      "bytes": 2733,
+      "sha256": "28445e278381254db5ee07be71117d2e92a2abf255f1c39a348749fd71476b3b"
     },
     {
       "path": "papers.js",
@@ -184,18 +188,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 42649,
-      "sha256": "70cbc8de788a461239cb296a41bd371ee81aa621f1ea738efd6d20061c04c16c"
+      "bytes": 41414,
+      "sha256": "1545b1275cba4b1e24fe6bf0ee59998c61bb44ab21d011e8950a85e60d13b563"
     },
     {
       "path": "sw.js",
-      "bytes": 2126,
-      "sha256": "14de1f14f5d3182de434a1aff0212f702a160af6d7f51855299743d45fb1274b"
+      "bytes": 2045,
+      "sha256": "5166e749c4ed9590d299076af10a02458e5b6b986810bc5841f43a0e07ccb1d1"
     },
     {
       "path": "updater.js",
-      "bytes": 11519,
-      "sha256": "f602a307f388456e0d6c50001f75cfdff9528783183d380213dd65cbf8cab17c"
+      "bytes": 6982,
+      "sha256": "d7d46c9d83c841808d4c6faf3ebbfa60f2d9df66eb78b70f9ae75318d6cf0e3e"
     },
     {
       "path": "app-icon-maskable-512.png",
