@@ -1,6 +1,6 @@
 {
-  "version": 113,
-  "notes": "Smart paper categories and reusable local PDF cache.",
+  "version": 114,
+  "notes": "Fix graph chronology for all paper types; retain numbered order for selected categories.",
   "releases": [
     {
       "version": 45,
@@ -157,6 +157,10 @@
     {
       "version": 113,
       "notes": "Smart paper categories and reusable local PDF cache."
+    },
+    {
+      "version": 114,
+      "notes": "Fix graph chronology for all paper types; retain numbered order for selected categories."
     }
   ],
   "files": [
@@ -172,8 +176,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 20717,
-      "sha256": "d1b9bca4097202efd9498b9140ba14fd98093a9919d6b9776777ce4eea51f63a"
+      "bytes": 20869,
+      "sha256": "aed0b376a5e41df29b49bc37fe12497984bc5ebf078dc7412391287899919a07"
     },
     {
       "path": "class-links.js",
@@ -238,12 +242,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "84be3330133fe4aa9c8fc45355dfdbd4774fa8cd52b8f4f0f478b91d0cc7c055"
+      "sha256": "699ffdd23097474b371c935bad78a9b69065f5dd5ecaeecad2589b9b18510778"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "8e872ded8f04dc4fc387ca40dede920b2ad8a8c5bf8962490ccf645a2f4295ef"
+      "sha256": "9edc25d542a845aad3c4535dfa7e6d8e71c4528bf45ed84fc6161a20cc4fc75a"
     },
     {
       "path": "app-icon-maskable-512.png",

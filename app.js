@@ -40,6 +40,7 @@ function rebuildCategories(marks){categoryMap=new Map();const counts=new Map();f
 function category(m){const k=paperParts(m.exam_name).key;return categoryMap.get(k)||k;}
 function updatePaperFilter(marks){const select=$('paperFilter'),old=select.value;const keys=[...new Set(marks.map(category))].sort();select.replaceChildren(new Option('All paper types',''));for(const k of keys)select.add(new Option(k.replace(/(^| )\p{L}/gu,c=>c.toUpperCase()),k));select.value=keys.includes(old)?old:'';}
 function dateOrder(a,b){return String(a.exam_date).localeCompare(String(b.exam_date))||String(a.exam_name).localeCompare(String(b.exam_name))||String(a.id).localeCompare(String(b.id));}
+function graphDateOrder(a,b){return String(a.exam_date).localeCompare(String(b.exam_date))||paperOrder(a,b);}
 function paperOrder(a,b){const x=paperNumber(a.exam_name),y=paperNumber(b.exam_name);if(x!==null&&y!==null)return x-y||dateOrder(a,b);if(x!==null)return -1;if(y!==null)return 1;return dateOrder(a,b);}
 function comparisonFor(mark, marks) {
  const group=category(mark);
@@ -109,7 +110,7 @@ if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => {
 }).observe($('chartScroll'));
 function drawChart(marks) {
   $("emptyState").style.display=marks.length?"none":"grid";
-  const labels=[...new Set(marks.slice().sort(paperOrder).map(m=>m.exam_date+" · "+m.exam_name))];
+  const labels=[...new Set(marks.slice().sort($("paperFilter").value ? paperOrder : graphDateOrder).map(m=>m.exam_date+" · "+m.exam_name))];
   const datasets=subjects.filter(s=>$("subjectFilter").value==="All subjects"||s===$("subjectFilter").value).map(s=>({
     label:s,data:labels.map(label=>{const m=marks.find(x=>(x.exam_date+" · "+x.exam_name)===label&&x.subject===s);return m?Number(pct(m).toFixed(2)):null;}),
     borderColor:colors[s],backgroundColor:colors[s]+"18",borderWidth:2.5,tension:.38,spanGaps:true,
