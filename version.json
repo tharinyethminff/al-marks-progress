@@ -1,6 +1,6 @@
 {
-  "version": 114,
-  "notes": "Fix graph chronology for all paper types; retain numbered order for selected categories.",
+  "version": 116,
+  "notes": "Student image viewer, scheduled answers and announcements; preserve V114 graph sorting.",
   "releases": [
     {
       "version": 45,
@@ -161,6 +161,10 @@
     {
       "version": 114,
       "notes": "Fix graph chronology for all paper types; retain numbered order for selected categories."
+    },
+    {
+      "version": 116,
+      "notes": "Student image viewer, scheduled answers and announcements; preserve V114 graph sorting."
     }
   ],
   "files": [
@@ -186,8 +190,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 33399,
-      "sha256": "c4d7232c58c39ba9e3742df4a82478ba9df4005e06a16035877f0011afb5ab77"
+      "bytes": 39590,
+      "sha256": "0d804aa306e77e9b4856172fc4d6ce3aa80fccee878933d28d9c92dc84fd65d7"
     },
     {
       "path": "config.js",
@@ -206,8 +210,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27066,
-      "sha256": "b0a70be23f7860a7956f332c93f1cff05e287dd587a84c56b6c4805b1945fe43"
+      "bytes": 27224,
+      "sha256": "f3a6acbcfaa18941837f9e7395c92e9fe1ea77cc00835c76aae04c2f5fcabb21"
     },
     {
       "path": "manifest.webmanifest",
@@ -236,18 +240,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 47400,
-      "sha256": "c46a7bad467503977cb45e63666fb501db081280fb57c662d7204b7c75adf5f3"
+      "bytes": 48671,
+      "sha256": "5296c23e50f58c2aa37090588cc604f61055844ca2225b8661bc985a8cadd873"
     },
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "699ffdd23097474b371c935bad78a9b69065f5dd5ecaeecad2589b9b18510778"
+      "sha256": "b0ae3f3307590bdb4121692ba8cb68835362b16b01ca404df9da0750ee9c61b6"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "9edc25d542a845aad3c4535dfa7e6d8e71c4528bf45ed84fc6161a20cc4fc75a"
+      "sha256": "51349bd94a5dd4501b42501d651aa887abd9d12ffc145b7464776f17b2baee58"
     },
     {
       "path": "app-icon-maskable-512.png",
