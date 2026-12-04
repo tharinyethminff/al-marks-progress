@@ -19,20 +19,31 @@ async function load() {
   allMarks=marks; try{milestoneDates=Object.fromEntries((await request("/api/milestones")).map(x=>[x.name,x.unlocked_at]));}catch(e){console.error(e);} render(marks); renderExtras(marks); refreshBackup();
 }
 // V82: recognize numbered papers without modifying saved names.
-function paperNumber(name){
+function paperParts(name){
  const text=String(name??'').normalize('NFKC').trim().toLowerCase();
- const match=text.match(/^(?:([a-z]+)[\s._#:-]*)?(\d+)$/);
- if(!match)return null;
- const word=match[1]||'';
- function distance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]!==b[j-1]));row=next;}return row[b.length];}
- if(word&&distance(word,'paper')>1&&!['paepr','paepr','papre','ppaer','pa per'].includes(word))return null;
- const n=Number(match[2]);return Number.isSafeInteger(n)&&n>0?n:null;
+ const match=text.match(/^(.*?)[\s._#:-]*(\d+)$/u);
+ const key=(match?match[1]:text).replace(/[\s._#:-]+/g,' ').trim()||'paper';
+ return {key,number:match?Number(match[2]):null};
 }
+function paperNumber(name){return paperParts(name).number;}
+function similarCategory(a,b){
+ if(a===b)return true;
+ const x=a.split(' '),y=b.split(' ');if(x.length!==y.length)return false;
+ let changed=0;
+ for(let i=0;i<x.length;i++){const u=x[i],v=y[i];if(u===v)continue;if(++changed>1||Math.min(u.length,v.length)<4)return false;
+ if(u.length===v.length){const d=[...u].map((c,j)=>c===v[j]?-1:j).filter(j=>j>=0);if(d.length===1)continue;if(d.length===2&&d[1]===d[0]+1&&u[d[0]]===v[d[1]]&&u[d[1]]===v[d[0]])continue;}
+ if(Math.abs(u.length-v.length)===1){const [long,short]=u.length>v.length?[u,v]:[v,u];if([...long].some((_,j)=>long.slice(0,j)+long.slice(j+1)===short))continue;}return false;
+ }return true;
+}
+let categoryMap=new Map();
+function rebuildCategories(marks){categoryMap=new Map();const counts=new Map();for(const m of marks){const k=paperParts(m.exam_name).key;counts.set(k,(counts.get(k)||0)+1);}const roots=[];for(const k of [...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b))){const matches=roots.filter(r=>similarCategory(r,k));const root=matches.length===1?matches[0]:k;if(root===k)roots.push(k);categoryMap.set(k,root);}}
+function category(m){const k=paperParts(m.exam_name).key;return categoryMap.get(k)||k;}
+function updatePaperFilter(marks){const select=$('paperFilter'),old=select.value;const keys=[...new Set(marks.map(category))].sort();select.replaceChildren(new Option('All paper types',''));for(const k of keys)select.add(new Option(k.replace(/(^| )\p{L}/gu,c=>c.toUpperCase()),k));select.value=keys.includes(old)?old:'';}
 function dateOrder(a,b){return String(a.exam_date).localeCompare(String(b.exam_date))||String(a.exam_name).localeCompare(String(b.exam_name))||String(a.id).localeCompare(String(b.id));}
 function paperOrder(a,b){const x=paperNumber(a.exam_name),y=paperNumber(b.exam_name);if(x!==null&&y!==null)return x-y||dateOrder(a,b);if(x!==null)return -1;if(y!==null)return 1;return dateOrder(a,b);}
 function comparisonFor(mark, marks) {
- const numbered=paperNumber(mark.exam_name)!==null;
- const earlier=marks.filter(m=>m.subject===mark.subject&&m.id!==mark.id&&(paperNumber(m.exam_name)!==null)===numbered&&paperOrder(m,mark)<0).sort(paperOrder);
+ const group=category(mark);
+ const earlier=marks.filter(m=>m.subject===mark.subject&&m.id!==mark.id&&category(m)===group&&paperOrder(m,mark)<0).sort(paperOrder);
  const previous=earlier.at(-1);
   if (!previous) return { emoji: "🌱", label: "First result", kind: "first", delta: null };
   const delta = pct(mark) - pct(previous);
@@ -53,6 +64,7 @@ function showToast(emoji, title, message, kind="up") {
   clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove("show"), 5200);
 }
 function render(marks) {
+  rebuildCategories(marks);
   const avg = arr => arr.length ? arr.reduce((s,m)=>s+pct(m),0)/arr.length : null;
   const overall = avg(marks);
   $("overall").innerHTML = overall === null ? '—<small>%</small>' : `${fmt(overall).replace('%','')}<small>%</small>`;
@@ -67,7 +79,9 @@ function render(marks) {
     $(id+"Bar").style.width=(x.a||0)+"%";
     $(id+"Count").textContent=x.count?`${x.count} test${x.count===1?'':'s'} recorded`:"No tests yet";
   });
-  const filtered=marks.filter(m=>$("subjectFilter").value==="All subjects"||m.subject===$("subjectFilter").value);
+  const subjectMarks=marks.filter(m=>$("subjectFilter").value==="All subjects"||m.subject===$("subjectFilter").value);
+  updatePaperFilter(subjectMarks);
+  const filtered=subjectMarks.filter(m=>!$("paperFilter").value||category(m)===$("paperFilter").value);
   $("recordCount").textContent=`${filtered.length} RECORD${filtered.length===1?'':'S'}`;
   $("records").innerHTML = filtered.slice().reverse().map(m=>{
     const mood = comparisonFor(m, marks);
@@ -116,7 +130,8 @@ $("markForm").addEventListener("submit",async e=>{
   try {
     const editing=editId!==null; if(editing) payload.id=editId;
     const before=await request("/api/marks");
-    const oldBest=Math.max(-1,...before.filter(m=>m.subject===payload.subject).map(pct));
+    rebuildCategories([...before,payload]);
+    const oldBest=Math.max(-1,...before.filter(m=>m.subject===payload.subject&&category(m)===category(payload)).map(pct));
     const saved=await request("/api/marks",{method:"POST",body:JSON.stringify(payload)});
     const score=pct(saved), mood=comparisonFor(saved,before), isBest=score>oldBest+0.0001;
     $("formMessage").textContent="Saved to your private cloud account."; $("examName").value=""; $("marks").value="";
@@ -145,6 +160,7 @@ function resetEdit(){editId=null; $("maxMarks").value="100"; $("marks").max="100
 function beginEdit(id){const m=allMarks.find(x=>x.id===id);if(!m)return;editId=id;for(const [k,v] of Object.entries({subject:m.subject,examName:m.exam_name,examDate:m.exam_date,marks:m.marks,maxMarks:m.max_marks}))$(k).value=v;$("marks").max=String(m.max_marks);$("saveResult").textContent="Save changes";$("cancelEdit").hidden=false;$("markForm").scrollIntoView({behavior:"smooth"});}
 $("cancelEdit").onclick=()=>{resetEdit();$("examName").value="";$("marks").value="";};
 $("subjectFilter").onchange=()=>render(allMarks);
+$("paperFilter").onchange=()=>render(allMarks);
 async function refreshBackup(){try{const b=await request("/api/backup-status");$("backupStatus").textContent=b.last?"Saved: "+new Date(b.last).toLocaleString():"Cloud account storage";}catch(e){$("backupStatus").textContent="Backup status unavailable";}}
 function renderExtras(ms){const groups=subjects.map(s=>ms.filter(m=>m.subject===s).sort(paperOrder));const scores=ms.map(pct);const changes=ms.map(m=>comparisonFor(m,ms).delta).filter(x=>x!==null);const latest=ms.slice().sort(dateOrder).at(-1);const recent=latest?comparisonFor(latest,ms).delta:null;$("highest").textContent=scores.length?fmt(Math.max(...scores)):"—";$("improvement").textContent=recent==null?"—":`${recent>0?"+":""}${recent.toFixed(2)} pp`;$("targets").innerHTML=groups.map((g,i)=>{const a=g.length?g.reduce((sum,m)=>sum+pct(m),0)/g.length:null;return `<div><strong>${subjects[i]}</strong><p>${a===null?"No results":fmt(a)} / 90%</p><div class="target-track"><i style="width:${Math.min(100,(a||0)/90*100)}%;background:${colors[subjects[i]]}"></i></div><small>${a===null?"Add a result":a>=90?"Target reached!":(90-a).toFixed(2)+" percentage points to target"}</small></div>`}).join("");const badges=[["🌱","First Step","Record one test",ms.length>=1],["🔥","Great Improvement","Improve by 10 points",changes.some(x=>x>=10)],["🏆","Personal Best","Improve a previous best",groups.some(g=>g.some((m,i)=>i>0&&pct(m)>Math.max(...g.slice(0,i).map(pct))))],["🥉","Paper Challenger","25 tests",ms.length>=25],["🥈","Paper Master","50 tests",ms.length>=50],["💎","Target Achieved","Score 90%",scores.some(x=>x>=90)],["⭐","75% Club","Score 75%",scores.some(x=>x>=75)],["🌟","90% Club","Three scores of 90%",scores.filter(x=>x>=90).length>=3],["🎯","Triple Target","90% in each subject",groups.every(g=>g.some(m=>pct(m)>=90))],["🌈","Comeback","Improve after a drop",groups.some(g=>g.some((m,i)=>i>=2&&pct(g[i-1])<pct(g[i-2])&&pct(m)>pct(g[i-1])))],["📈","Consistent Progress","Three rising results",groups.some(g=>g.some((m,i)=>i>=2&&pct(m)>pct(g[i-1])&&pct(g[i-1])>pct(g[i-2])))],["🥇","Paper Champion","75 tests",ms.length>=75],["✨","Perfect Score","Score 100%",scores.includes(100)],["🧩","All Subjects","Record every subject",groups.every(g=>g.length)],["🚀","Ten Tests","Record 10 tests",ms.length>=10]];for(const subject of subjects)for(const level of [40,50]){const name=subject+" — "+level+"% Milestone";badges.push([level===40?"🥉":"🥈",name,"Congratulations! Reach "+level+"%",!!milestoneDates[name]||ms.some(m=>m.subject===subject&&pct(m)>=level)]);}renderBadges(badges); }
 let previousBadges=null;

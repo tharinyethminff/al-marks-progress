@@ -1,6 +1,6 @@
 {
-  "version": 112,
-  "notes": "Mobile horizontal graph scrolling with readable paper spacing.",
+  "version": 113,
+  "notes": "Smart paper categories and reusable local PDF cache.",
   "releases": [
     {
       "version": 45,
@@ -153,6 +153,10 @@
     {
       "version": 112,
       "notes": "Mobile horizontal graph scrolling with readable paper spacing."
+    },
+    {
+      "version": 113,
+      "notes": "Smart paper categories and reusable local PDF cache."
     }
   ],
   "files": [
@@ -168,8 +172,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 19240,
-      "sha256": "50c0c74e6e98441d72776b21489d41e16eaf110e4e243f47fafb7e883306b95d"
+      "bytes": 20717,
+      "sha256": "d1b9bca4097202efd9498b9140ba14fd98093a9919d6b9776777ce4eea51f63a"
     },
     {
       "path": "class-links.js",
@@ -178,8 +182,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 32561,
-      "sha256": "32a104b67d01120ad90f08d2bcb723f700702590fe1a5ef783ab086e1a6f5f0d"
+      "bytes": 33399,
+      "sha256": "c4d7232c58c39ba9e3742df4a82478ba9df4005e06a16035877f0011afb5ab77"
     },
     {
       "path": "config.js",
@@ -198,8 +202,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 26966,
-      "sha256": "d9d6d22da90b2361a6dc4d63409ae7973c48ec352bb436555c8245dc9c91ea11"
+      "bytes": 27066,
+      "sha256": "b0a70be23f7860a7956f332c93f1cff05e287dd587a84c56b6c4805b1945fe43"
     },
     {
       "path": "manifest.webmanifest",
@@ -213,8 +217,8 @@
     },
     {
       "path": "papers.js",
-      "bytes": 11664,
-      "sha256": "d25617021366513c533640818cbf1807f9e1541397517627e73b46580e37bfaa"
+      "bytes": 11889,
+      "sha256": "f707792afac37afa02843f7c5b7d7c32ee70b1f4222dbdb7e4ff652b18d78617"
     },
     {
       "path": "register-sw.js",
@@ -234,12 +238,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "fdf80c4b5d5966d17c93b54145f46184d16336ce77e6d32b93a620c26a52ac22"
+      "sha256": "84be3330133fe4aa9c8fc45355dfdbd4774fa8cd52b8f4f0f478b91d0cc7c055"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "baa3cc65596e953750538100297f08d9131fe9887d6b34e101edef4d3517a512"
+      "sha256": "8e872ded8f04dc4fc387ca40dede920b2ad8a8c5bf8962490ccf645a2f4295ef"
     },
     {
       "path": "app-icon-maskable-512.png",
