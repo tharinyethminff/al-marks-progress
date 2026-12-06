@@ -1,0 +1,5 @@
+V126 Compact Focus — apply to V125.
+Back up your project. Replace the six root files (index.html, style.css, sw.js, updater.js, build-version.cjs, version.json). Run node build-version.cjs, commit, push, and check Cloudflare deployment. No database, Studio or native installer files are changed.
+The installed Windows wrapper uses a same-window link (like existing Class Links), not an unsupported popup. Reopen Marks Tracker to return if necessary. The copy icon copies the Chrome extension listing URL, or shows it for manual copy if clipboard access fails. Paste it into Chrome/Edge to install/use the extension in the browser. The Marks Tracker web page cannot launch an extension popup directly.
+On Android/iOS the compact link opens the official Forest store listing. Use Open if Forest is installed, or install if desired. Direct one-click launching of installed Forest is not implemented: no verified public deep link, and the Android native source is absent from the supplied project. No account linking, sync, or new APK/EXE included.
+Syntax and manifest hashes verified; external/native device navigation not verified. 

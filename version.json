@@ -1,6 +1,6 @@
 {
-  "version": 125,
-  "notes": "Focus Space: Forest official website and platform-specific store/extension shortcuts; no account linking or sync.",
+  "version": 126,
+  "notes": "Compact Focus shortcut; desktop same-window navigation and copy link fallback; official mobile store links.",
   "releases": [
     {
       "version": 45,
@@ -201,6 +201,10 @@
     {
       "version": 125,
       "notes": "Focus Space: Forest official website and platform-specific store/extension shortcuts; no account linking or sync."
+    },
+    {
+      "version": 126,
+      "notes": "Compact Focus shortcut; desktop same-window navigation and copy link fallback; official mobile store links."
     }
   ],
   "files": [
@@ -246,8 +250,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 32877,
-      "sha256": "7d77036b499f4416e584fd665354983f1a91bd4c2fe75ab0a5452f89e1dbc038"
+      "bytes": 34118,
+      "sha256": "c7c3820d2d56e235654e6ef64bc097717d578a3c23ba47a8d4ce879f9eea894a"
     },
     {
       "path": "manifest.webmanifest",
@@ -276,18 +280,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 49967,
-      "sha256": "4e3f2d6f2172c242d1f357a70d50e824f6eb1a923017f9deff150bd893d41cfe"
+      "bytes": 50107,
+      "sha256": "96b10b346f9e582a221f37bdb39cea0bf59292249c6eaf906a9e9588174df592"
     },
     {
       "path": "sw.js",
-      "bytes": 3667,
-      "sha256": "f25fa0647012abc9c1765e0b7c921880e0d3d331bf0d114e6478bbc3c8486b4c"
+      "bytes": 3692,
+      "sha256": "59396bdf7921e06b0bd5dbfab8cdc0df2253e3fd7c113279791559ddc3a96ec1"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "4ef8a94dfa3b7eaa712e314b0d11e4d8162f3462f81218a92664baf63883b194"
+      "sha256": "0b37ff1c2f4eda414965c9dd7b015138306c482ba2a132fd3ca982a2c3716a56"
     },
     {
       "path": "app-icon-maskable-512.png",

@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>My A/L Marks — Analytics</title>
-  <link rel="stylesheet" href="style.css?v=125">
+  <link rel="stylesheet" href="style.css?v=126">
 <style>#nameField[hidden]{display:none!important}#nameSetup{width:min(420px,90vw);color:inherit}#nameSetup input{display:block;width:100%;margin:10px 0}#nameSetup button{margin:8px 4px 0 0}</style>
 <link rel="icon" type="image/png" href="app-icon-192.png?v=32">
 <link rel="manifest" href="manifest.webmanifest">
@@ -101,13 +101,26 @@ window.addEventListener('keydown', function(e) {
 
     <div id="dashboardView" data-mobile-view="overview">
     <nav class="mobile-dashboard-nav" aria-label="Dashboard sections"><button type="button" data-dashboard-tab="overview" aria-pressed="true">Overview</button><button type="button" data-dashboard-tab="add" aria-pressed="false">Add result</button><button type="button" data-dashboard-tab="records" aria-pressed="false">Recent tests</button></nav>
-    <!-- V125: optional Forest shortcut; no account linking or activity tracking. -->
-    <section id="focusSpace125" class="glass focus-space125" aria-labelledby="focusTitle125">
-      <div class="focus-icon125" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 7 10h3l-5 7h14l-5-7h3L12 3Z M12 17v4"/></svg></div>
-      <div class="focus-copy125"><h3 id="focusTitle125">Focus Space</h3><p>One thing at a time.</p><small id="focusHint125">Focus with Forest.</small></div>
-      <div class="focus-actions125"><a id="forestOpen125" href="https://www.forestapp.cc/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Forest website ↗</a><a id="forestGet125" href="https://www.forestapp.cc/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Get Forest ↗</a></div>
+    <!-- V126: compact Focus shortcut; no Forest account linking or activity tracking. -->
+    <section id="focusSpace125" class="focus-space125" aria-label="Focus Space">
+      <a id="forestOpen125" class="focus-link126" href="https://www.forestapp.cc/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+        <span class="focus-icon125" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 7 10h3l-5 7h14l-5-7h3L12 3Z M12 17v4"/></svg></span>
+        <span class="focus-copy125"><strong>Focus</strong><small id="focusHint125">Forest</small></span><span class="focus-arrow126" aria-hidden="true">↗</span>
+      </a>
+      <button id="forestCopy126" class="focus-copy-link126" type="button" title="Copy link to open in your browser" aria-label="Copy Forest link" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
     </section>
-    <script id="focusSetup125">(()=>{const ua=navigator.userAgent||'',apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua);const get=document.getElementById('forestGet125'),hint=document.getElementById('focusHint125');if(apple){get.href='https://apps.apple.com/lk/app/forest-focus-for-productivity/id866450515';get.textContent='App Store ↗';hint.textContent='Already installed? Open Forest from your Home Screen.';}else if(android){get.href='https://play.google.com/store/apps/details?id=cc.forestapp';get.textContent='Google Play ↗';hint.textContent='Already installed? Open Forest from your app list.';}else{get.href='https://chromewebstore.google.com/detail/forest-stay-focused-be-pr/kjacjjdnoddnpbbcjilcajfhhbdhkpgk';get.textContent='Chrome extension ↗';hint.textContent='In Chrome, open Forest from your extensions.';}get.hidden=false;})();</script>
+    <p id="forestStatus126" class="focus-status126" role="status" hidden></p>
+    <script id="focusSetup125">(()=>{
+      const ua=navigator.userAgent||'',apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/Android/i.test(ua),desktop=!apple&&!android;
+      const wrappedDesktop=desktop&&(new URLSearchParams(location.search).get('desktop')==='1'||(()=>{try{return sessionStorage.getItem('trackerDesktop')==='1'}catch{return false}})());
+      const link=document.getElementById('forestOpen125'),hint=document.getElementById('focusHint125'),copy=document.getElementById('forestCopy126'),status=document.getElementById('forestStatus126');
+      const store=apple?'https://apps.apple.com/lk/app/forest-focus-for-productivity/id866450515':android?'https://play.google.com/store/apps/details?id=cc.forestapp':'https://chromewebstore.google.com/detail/forest-stay-focused-be-pr/kjacjjdnoddnpbbcjilcajfhhbdhkpgk';
+      link.href=store;link.target=wrappedDesktop?'_self':'_blank';hint.textContent=desktop?'Forest · Chrome extension':'Forest · Open / install';
+      // The existing native desktop wrapper does not reliably create new windows.
+      // A normal same-window navigation works without a popup. Copy permits opening in a real browser, required for extensions.
+      if(wrappedDesktop){copy.hidden=false;link.title='Open Forest listing. Use Copy to open it in Chrome or Edge.';}
+      copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(store);status.textContent='Link copied. Paste it in Chrome or Edge.';}catch{status.replaceChildren(document.createTextNode('Copy this link into Chrome or Edge: '));const input=document.createElement('input');input.value=store;input.readOnly=true;input.setAttribute('aria-label','Forest extension URL');status.append(input);status.hidden=false;input.focus();input.select();}status.hidden=false;});
+    })();</script>
     <section class="intro">
       <div><div class="eyebrow">YOUR PROGRESS, CLEARLY</div><h2>Small steps.<br><span>Visible progress.</span></h2><p>Track every test across your three A/L subjects.</p></div>
       <div class="exam-countdown glass"><div class="intro-mark">A/L <b>2027</b></div><div class="eyebrow">COUNTDOWN · 01 AUGUST 2027</div><div class="countdown-grid"><div><strong id="cd-days">00</strong><small>DAYS</small></div><div><strong id="cd-hours">00</strong><small>HOURS</small></div><div><strong id="cd-minutes">00</strong><small>MINUTES</small></div><div><strong id="cd-seconds">00</strong><small>SECONDS</small></div></div></div>
@@ -173,4 +186,4 @@ window.addEventListener('keydown', function(e) {
 <section class="account-section"><h3>Backup &amp; Restore</h3><div class="account-actions"><button id="backupJson" type="button">↓ Export JSON</button><button id="backupCsv" type="button">↓ Export CSV</button></div><label>Restore marks from JSON<input id="backupImport" type="file" accept=".json,application/json"></label><button id="backupRestore" type="button">Merge marks</button><p class="account-hint">Existing records are not overwritten. Keep backups private.</p></section>
 <section class="account-section"><label class="account-toggle"><span><strong>Offline access</strong><small>View saved marks without internet. Copies are stored on this device.</small></span><input type="checkbox" id="offlineEnabled" role="switch"><span class="account-track" aria-hidden="true"></span></label></section>
 <section class="account-section account-danger"><h3>Account management</h3><button id="allLogout" type="button">Logout all devices</button><button id="accountDelete" type="button">Delete my account</button><p class="account-hint">To delete your account, enter your current password under Security first.</p></section><button class="ghost logout98" id="logoutAccount" type="button">Logout</button><p id="accountStatus" role="status" aria-live="polite"></p></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js?v=125"></script><script src="dialogs.js?v=125"></script><script src="cloud.js?v=125"></script><script src="updater.js?v=125"></script><script src="register-sw.js?v=125"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script><script src="config.js?v=126"></script><script src="dialogs.js?v=126"></script><script src="cloud.js?v=126"></script><script src="updater.js?v=126"></script><script src="register-sw.js?v=126"></script></body></html>
