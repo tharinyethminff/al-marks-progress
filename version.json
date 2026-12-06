@@ -226,8 +226,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27284,
-      "sha256": "e26f58bbd6ffffbcbd25bb90721e13a30e944ace3063b0e7ff644b421a82f256"
+      "bytes": 27582,
+      "sha256": "f91a2dc74b62308712672455396d216f8a9df9195af3819cea90cb97ab2ba489"
     },
     {
       "path": "manifest.webmanifest",
