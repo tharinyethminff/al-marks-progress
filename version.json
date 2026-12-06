@@ -1,6 +1,6 @@
 {
-  "version": 116,
-  "notes": "Student image viewer, scheduled answers and announcements; preserve V114 graph sorting.",
+  "version": 117,
+  "notes": "Server-time release guards, nested popup navigation and image answer uploads.",
   "releases": [
     {
       "version": 45,
@@ -165,6 +165,10 @@
     {
       "version": 116,
       "notes": "Student image viewer, scheduled answers and announcements; preserve V114 graph sorting."
+    },
+    {
+      "version": 117,
+      "notes": "Server-time release guards, nested popup navigation and image answer uploads."
     }
   ],
   "files": [
@@ -190,8 +194,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 39590,
-      "sha256": "0d804aa306e77e9b4856172fc4d6ce3aa80fccee878933d28d9c92dc84fd65d7"
+      "bytes": 39398,
+      "sha256": "ca3ea47c5e1373dcfb475729d7bc61177112525dd177031a59f0479abaef130a"
     },
     {
       "path": "config.js",
@@ -205,13 +209,13 @@
     },
     {
       "path": "dialogs.js",
-      "bytes": 2558,
-      "sha256": "c142fb7200047f0835aa5f9b997b2da8957e6621673f771f215dd767d0659c9a"
+      "bytes": 3486,
+      "sha256": "e87792df47ea43775a835a80a4f41a79cd1a4da9c223cdf5ed96895d367c568a"
     },
     {
       "path": "index.html",
       "bytes": 27224,
-      "sha256": "f3a6acbcfaa18941837f9e7395c92e9fe1ea77cc00835c76aae04c2f5fcabb21"
+      "sha256": "c45bd5ae0307a75f8035c69011365a6a47f767b71031053e30ad49e2c36f77b7"
     },
     {
       "path": "manifest.webmanifest",
@@ -246,12 +250,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "b0ae3f3307590bdb4121692ba8cb68835362b16b01ca404df9da0750ee9c61b6"
+      "sha256": "a687a212fe9f223761022d69bfa96e6efc79be8096eccf1138b8f6a2e3468cbb"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "51349bd94a5dd4501b42501d651aa887abd9d12ffc145b7464776f17b2baee58"
+      "sha256": "b475dcdcb2d44454e67f072707b0066a3e961d2e14b3e59a8a59ff3884045f35"
     },
     {
       "path": "app-icon-maskable-512.png",

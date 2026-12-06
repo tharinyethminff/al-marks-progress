@@ -2,5 +2,27 @@
 
 
 
-// V98: optional modal dismissal and one history entry per popup.
-(()=>{const required=d=>['nameSetup','verifyDialog','recoveryDialog'].includes(d.id)||(d.id==='subjectSetup'&&document.getElementById('cancelSubjectSetup').hidden);const stack=[];let fromBack=false;const visible=()=>[...document.querySelectorAll('dialog[open]')].filter(d=>!required(d));function close(d){if(!d||required(d))return;const ev=new Event('cancel',{cancelable:true});if(d.dispatchEvent(ev)&&d.open)d.close();}let down=null;function outside(d,e){const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom);}document.addEventListener('pointerdown',e=>{down=e.target instanceof HTMLDialogElement&&outside(e.target,e)?e.target:null;},true);document.addEventListener('click',e=>{if(down&&outside(down,e))close(down);down=null;},true);function sync(){const open=visible();for(const d of open){if(stack.includes(d))continue;stack.push(d);history.pushState({...history.state,trackerPopup98:true},'');}while(stack.length&&!stack.at(-1).open){stack.pop();if(!fromBack&&history.state?.trackerPopup98){history.back();return;}}}new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});window.addEventListener('popstate',()=>{const d=stack.pop();if(d?.open){fromBack=true;close(d);if(d.open){stack.push(d);history.pushState({...history.state,trackerPopup98:true},'');}queueMicrotask(()=>{fromBack=false;});}});})();
+// V117: one history sentinel for the modal stack, one dismissal per event.
+(()=>{
+ const required=d=>['nameSetup','verifyDialog','recoveryDialog'].includes(d.id)||(d.id==='subjectSetup'&&document.getElementById('cancelSubjectSetup')?.hidden);
+ const stack=[];const marker='trackerModal117';let pending=false,down=null;
+ const isOpen=d=>d.isConnected&&d.open;
+ function prune(){for(let i=stack.length-1;i>=0;i--)if(!isOpen(stack[i]))stack.splice(i,1);}
+ function top(){prune();return stack.at(-1)||null;}
+ window.trackerTopDialog=top;
+ function arm(){if(pending)return;const d=top();if(d&&!history.state?.[marker])history.pushState({...history.state,[marker]:true},'',location.href);else if(!d&&history.state?.[marker]){pending=true;history.back();}}
+ // Record actual opening order, not DOM order. Static dialogs can reopen in any order.
+ const nativeShow=HTMLDialogElement.prototype.showModal;
+ HTMLDialogElement.prototype.showModal=function(...args){const was=this.open;const result=nativeShow.apply(this,args);if(!was&&this.open){prune();stack.push(this);arm();}return result;};
+ function closeTop(){const d=top();if(!d||required(d))return;const ev=new Event('cancel',{cancelable:true});if(d.dispatchEvent(ev)&&d.open)d.close();}
+ function outside(d,e){const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom);}
+ document.addEventListener('pointerdown',e=>{const d=top();down=d&&outside(d,e)?d:null;},true);
+ document.addEventListener('pointercancel',()=>{down=null;},true);
+ document.addEventListener('click',e=>{const d=top(),hit=down&&down===d&&outside(d,e);down=null;if(hit){e.preventDefault();e.stopImmediatePropagation();closeTop();}},true);
+ // Native Escape dispatches cancel only to the top modal. Required dialogs remain open.
+ document.addEventListener('cancel',e=>{if(e.target instanceof HTMLDialogElement&&required(e.target))e.preventDefault();},true);
+ new MutationObserver(()=>{prune();arm();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+ window.addEventListener('popstate',()=>{if(pending){pending=false;arm();return;}if(!history.state?.[marker]&&top()){closeTop();arm();}else arm();});
+ // Discard stale history marker after a reload without closing any popup.
+ if(history.state?.[marker]){const state={...history.state};delete state[marker];history.replaceState(state,'',location.href);}
+})();
