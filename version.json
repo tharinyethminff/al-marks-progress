@@ -1,6 +1,6 @@
 {
-  "version": 118,
-  "notes": "Added a desktop experience recommendation above the install/download buttons.",
+  "version": 120,
+  "notes": "Added a monitor icon before Best on desktop on the install screen.",
   "releases": [
     {
       "version": 45,
@@ -173,6 +173,14 @@
     {
       "version": 118,
       "notes": "Added a desktop experience recommendation above the install/download buttons."
+    },
+    {
+      "version": 119,
+      "notes": "Simplified the install screen with a larger logo, shorter device instructions, Best on desktop and Download for Windows."
+    },
+    {
+      "version": 120,
+      "notes": "Added a monitor icon before Best on desktop on the install screen."
     }
   ],
   "files": [
@@ -218,8 +226,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27403,
-      "sha256": "f576ea4102ae2fc1fd8b1b5478af04bef0bc804fdb2f28a65a5b89ef45f4ef95"
+      "bytes": 27284,
+      "sha256": "e26f58bbd6ffffbcbd25bb90721e13a30e944ace3063b0e7ff644b421a82f256"
     },
     {
       "path": "manifest.webmanifest",
@@ -254,12 +262,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "a1b9a6eba3c06877a4b4c5288ed3fe8756be122308b188272f6c608a268fd6f7"
+      "sha256": "96153906378b49a6a446572123d091d68e4e8d25d00b8c333f844563ff1e7aa6"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "c03e37bae5d3df9526ad088582fb29711e83f4442161236563364680053e7d3c"
+      "sha256": "4496b3e2ebcfcedaa123b8e0570f3ea1e4919f28ffc553a7f80285899cced41b"
     },
     {
       "path": "app-icon-maskable-512.png",

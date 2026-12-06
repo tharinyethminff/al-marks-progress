@@ -1,5 +1,5 @@
-// V118: refresh verified release on worker installation; retain offline recovery baseline.
-// Release revision: 118.
+// V120: refresh verified release on worker installation; retain offline recovery baseline.
+// Release revision: 120.
 const BASE=101, META='marks-release-control', scope=self.registration.scope;
 const url=p=>new URL(p,scope).href, key=url('__active_release__');
 const shell=['index.html','style.css','config.js','dialogs.js','cloud.js','updater.js','register-sw.js','app.js','report.js','countdown.js','class-links.js','papers.js','notifications.js','manifest.webmanifest','app-icon-maskable-512.png','app-icon-192.png','app-icon-512.png'];
