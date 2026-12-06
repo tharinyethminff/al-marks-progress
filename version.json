@@ -1,6 +1,6 @@
 {
-  "version": 123,
-  "notes": "Study Partner: clean academic PDF report with fresh authorized results; simplified partner page.",
+  "version": 124,
+  "notes": "Study Partner: embedded vector font subsets, sharp inline vector preview, 800% zoom, automatic opening.",
   "releases": [
     {
       "version": 45,
@@ -193,6 +193,10 @@
     {
       "version": 123,
       "notes": "Study Partner: clean academic PDF report with fresh authorized results; simplified partner page."
+    },
+    {
+      "version": 124,
+      "notes": "Study Partner: embedded vector font subsets, sharp inline vector preview, 800% zoom, automatic opening."
     }
   ],
   "files": [
@@ -218,8 +222,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 42110,
-      "sha256": "f3b1ec76c5967c7eb2f91943987958f49c171ee8ce6d008dfefeb040f181f1fe"
+      "bytes": 45241,
+      "sha256": "0eb1a1eeed66e4bfd25b9c767728697c883dbd96901486be0716be03baac7a3d"
     },
     {
       "path": "config.js",
@@ -239,7 +243,7 @@
     {
       "path": "index.html",
       "bytes": 30983,
-      "sha256": "25610a3f47e548092f9138aa33526fac1c0e60df38be566c2296e11214913c55"
+      "sha256": "9d5bd70f42ab51292b2051b16dda5647a3201b8c8835eedd5de88d3d17008fcc"
     },
     {
       "path": "manifest.webmanifest",
@@ -263,8 +267,8 @@
     },
     {
       "path": "report.js",
-      "bytes": 11934,
-      "sha256": "ab7bf825c6bd5120fd3db3f685d657e76309cdc2a468b21d32b46559616eb415"
+      "bytes": 1528341,
+      "sha256": "97029f0e88f1aa61231283cc3ce147f18c80b767b48e0c05bcc06c1e2a40afb4"
     },
     {
       "path": "style.css",
@@ -273,13 +277,13 @@
     },
     {
       "path": "sw.js",
-      "bytes": 3555,
-      "sha256": "2affbb577d0fca9739729e90250bc2d4b229ed36911860bf5e5c17ec77401cf6"
+      "bytes": 3676,
+      "sha256": "2026cce7c855c4e5039339be94460544ab11e85032de8694f9faceb5d1febee5"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "b660e6960d00021ff1d12bb8c0606d9c8c22a04ac09065c5314c9294c5f081c8"
+      "sha256": "1558d44000f95448cc9e6d018c1e5ad2205b48b72b8b81e29eda02cd2dfcffd9"
     },
     {
       "path": "app-icon-maskable-512.png",

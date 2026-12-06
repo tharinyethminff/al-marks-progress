@@ -1,5 +1,5 @@
-// V123: refresh verified release on worker installation; retain offline recovery baseline.
-// Release revision: 123.
+// V124: refresh verified release on worker installation; retain offline recovery baseline.
+// Release revision: 124 embedded-font report revision 3.
 const BASE=101, META='marks-release-control', scope=self.registration.scope;
 const url=p=>new URL(p,scope).href, key=url('__active_release__');
 const shell=['index.html','style.css','config.js','dialogs.js','cloud.js','updater.js','register-sw.js','app.js','report.js','countdown.js','class-links.js','papers.js','notifications.js','manifest.webmanifest','app-icon-maskable-512.png','app-icon-192.png','app-icon-512.png'];
@@ -8,8 +8,9 @@ async function complete(v){if(!valid(v)||!await caches.has('marks-release-'+v))r
 async function active(){const v=await (await (await caches.open(META)).match(key))?.text();return await complete(v)?Number(v):BASE;}
 async function recover(){
  const r=await fetch(url('version.json'),{cache:'no-store'});if(!r.ok)throw Error('Manifest unavailable');const m=await r.json();if(!valid(m.version))throw Error('Recovery manifest mismatch');const release=m.version;
- const entries=new Map(m.files.map(f=>[f.path,f]));const staged=await caches.open('marks-release-'+release);
- for(const p of shell){const f=entries.get(p);if(!f||!f.sha256)throw Error('Missing manifest entry '+p);const u=new URL(url(p));u.searchParams.set('_release_download','1');u.searchParams.set('v',String(release));const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('Download failed '+p);const bytes=await res.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(bytes.byteLength!==f.bytes||hash!==f.sha256)throw Error('Verification failed '+p);const headers=new Headers(res.headers);headers.delete('content-encoding');headers.delete('content-length');await staged.put(url(p),new Response(bytes,{headers}));}
+ const entries=new Map(m.files.map(f=>[f.path,f]));const verified=[];
+ for(const p of shell){const f=entries.get(p);if(!f||!f.sha256)throw Error('Missing manifest entry '+p);const u=new URL(url(p));u.searchParams.set('_release_download','1');u.searchParams.set('v',String(release));const res=await fetch(u,{cache:'no-store'});if(!res.ok)throw Error('Download failed '+p);const bytes=await res.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(bytes.byteLength!==f.bytes||hash!==f.sha256)throw Error('Verification failed '+p);const headers=new Headers(res.headers);headers.delete('content-encoding');headers.delete('content-length');verified.push([url(p),new Response(bytes,{headers})]);}
+ const staged=await caches.open('marks-release-'+release);for(const [path,response] of verified)await staged.put(path,response);
  if(!await complete(release))throw Error('Incomplete recovery');await (await caches.open(META)).put(key,new Response(String(release)));
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{await recover();await self.skipWaiting();})()));
