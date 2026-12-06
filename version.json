@@ -1,6 +1,6 @@
 {
-  "version": 117,
-  "notes": "Server-time release guards, nested popup navigation and image answer uploads.",
+  "version": 118,
+  "notes": "Added a desktop experience recommendation above the install/download buttons.",
   "releases": [
     {
       "version": 45,
@@ -169,6 +169,10 @@
     {
       "version": 117,
       "notes": "Server-time release guards, nested popup navigation and image answer uploads."
+    },
+    {
+      "version": 118,
+      "notes": "Added a desktop experience recommendation above the install/download buttons."
     }
   ],
   "files": [
@@ -214,8 +218,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27224,
-      "sha256": "c45bd5ae0307a75f8035c69011365a6a47f767b71031053e30ad49e2c36f77b7"
+      "bytes": 27403,
+      "sha256": "f576ea4102ae2fc1fd8b1b5478af04bef0bc804fdb2f28a65a5b89ef45f4ef95"
     },
     {
       "path": "manifest.webmanifest",
@@ -250,12 +254,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "a687a212fe9f223761022d69bfa96e6efc79be8096eccf1138b8f6a2e3468cbb"
+      "sha256": "a1b9a6eba3c06877a4b4c5288ed3fe8756be122308b188272f6c608a268fd6f7"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "b475dcdcb2d44454e67f072707b0066a3e961d2e14b3e59a8a59ff3884045f35"
+      "sha256": "c03e37bae5d3df9526ad088582fb29711e83f4442161236563364680053e7d3c"
     },
     {
       "path": "app-icon-maskable-512.png",

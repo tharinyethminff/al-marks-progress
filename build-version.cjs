@@ -4,13 +4,13 @@ const crypto = require('node:crypto');
 const root = __dirname;
 const target = path.join(root, 'version.json');
 const m = JSON.parse(fs.readFileSync(target, 'utf8'));
-if (![116,117].includes(m.version)) throw Error('Expected V116–V117 project');
-const notes = 'Server-time release guards, nested popup navigation and image answer uploads.';
+if (![117,118].includes(m.version)) throw Error('Expected V117–V118 project');
+const notes = 'Added a desktop experience recommendation above the install/download buttons.';
 const files = m.files.map(f => {
   const b = fs.readFileSync(path.join(root, f.path));
   return {...f, bytes:b.length, sha256:crypto.createHash('sha256').update(b).digest('hex')};
 });
-m.version=117; m.notes=notes; m.files=files;
-m.releases=[...m.releases.filter(r=>r.version!==117),{version:117,notes}];
+m.version=118; m.notes=notes; m.files=files;
+m.releases=[...m.releases.filter(r=>r.version!==118),{version:118,notes}];
 fs.writeFileSync(target, JSON.stringify(m,null,2)+'\n');
-console.log('V117 manifest generated for '+files.length+' files.');
+console.log('V118 manifest generated for '+files.length+' files.');
