@@ -1,6 +1,6 @@
 {
-  "version": 122,
-  "notes": "Study Partner: separate dashboard, subject summaries, filtered paginated records and back navigation.",
+  "version": 123,
+  "notes": "Study Partner: clean academic PDF report with fresh authorized results; simplified partner page.",
   "releases": [
     {
       "version": 45,
@@ -189,6 +189,10 @@
     {
       "version": 122,
       "notes": "Study Partner: separate dashboard, subject summaries, filtered paginated records and back navigation."
+    },
+    {
+      "version": 123,
+      "notes": "Study Partner: clean academic PDF report with fresh authorized results; simplified partner page."
     }
   ],
   "files": [
@@ -214,8 +218,8 @@
     },
     {
       "path": "cloud.js",
-      "bytes": 42884,
-      "sha256": "68adade6378d2d13955c7e81d77a073c8372ef13964bc828ca1d68776d2aaf24"
+      "bytes": 42110,
+      "sha256": "f3b1ec76c5967c7eb2f91943987958f49c171ee8ce6d008dfefeb040f181f1fe"
     },
     {
       "path": "config.js",
@@ -234,8 +238,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 30925,
-      "sha256": "4e864622f0f5e41a9581e903806222e19f0874a8ec2bf42fe602ab7ea9d76def"
+      "bytes": 30983,
+      "sha256": "25610a3f47e548092f9138aa33526fac1c0e60df38be566c2296e11214913c55"
     },
     {
       "path": "manifest.webmanifest",
@@ -259,8 +263,8 @@
     },
     {
       "path": "report.js",
-      "bytes": 5606,
-      "sha256": "fb163263e46ba71953718214a23a04545901314241faa7112fd54a76e13a3ef3"
+      "bytes": 11934,
+      "sha256": "ab7bf825c6bd5120fd3db3f685d657e76309cdc2a468b21d32b46559616eb415"
     },
     {
       "path": "style.css",
@@ -270,12 +274,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "699851c097540dd82fe2a9e515dba8ff931e6be01b02ad8c1cdd8e4af9f260a6"
+      "sha256": "2affbb577d0fca9739729e90250bc2d4b229ed36911860bf5e5c17ec77401cf6"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "23c79ef6e605db7d1c75e4982133df43673b69e537339b412eab846640e74632"
+      "sha256": "b660e6960d00021ff1d12bb8c0606d9c8c22a04ac09065c5314c9294c5f081c8"
     },
     {
       "path": "app-icon-maskable-512.png",
