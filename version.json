@@ -1,6 +1,6 @@
 {
-  "version": 124,
-  "notes": "Study Partner: embedded vector font subsets, sharp inline vector preview, 800% zoom, automatic opening.",
+  "version": 125,
+  "notes": "Focus Space: Forest official website and platform-specific store/extension shortcuts; no account linking or sync.",
   "releases": [
     {
       "version": 45,
@@ -197,6 +197,10 @@
     {
       "version": 124,
       "notes": "Study Partner: embedded vector font subsets, sharp inline vector preview, 800% zoom, automatic opening."
+    },
+    {
+      "version": 125,
+      "notes": "Focus Space: Forest official website and platform-specific store/extension shortcuts; no account linking or sync."
     }
   ],
   "files": [
@@ -242,8 +246,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 30983,
-      "sha256": "9d5bd70f42ab51292b2051b16dda5647a3201b8c8835eedd5de88d3d17008fcc"
+      "bytes": 32877,
+      "sha256": "7d77036b499f4416e584fd665354983f1a91bd4c2fe75ab0a5452f89e1dbc038"
     },
     {
       "path": "manifest.webmanifest",
@@ -272,18 +276,18 @@
     },
     {
       "path": "style.css",
-      "bytes": 48671,
-      "sha256": "5296c23e50f58c2aa37090588cc604f61055844ca2225b8661bc985a8cadd873"
+      "bytes": 49967,
+      "sha256": "4e3f2d6f2172c242d1f357a70d50e824f6eb1a923017f9deff150bd893d41cfe"
     },
     {
       "path": "sw.js",
-      "bytes": 3676,
-      "sha256": "2026cce7c855c4e5039339be94460544ab11e85032de8694f9faceb5d1febee5"
+      "bytes": 3667,
+      "sha256": "f25fa0647012abc9c1765e0b7c921880e0d3d331bf0d114e6478bbc3c8486b4c"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "1558d44000f95448cc9e6d018c1e5ad2205b48b72b8b81e29eda02cd2dfcffd9"
+      "sha256": "4ef8a94dfa3b7eaa712e314b0d11e4d8162f3462f81218a92664baf63883b194"
     },
     {
       "path": "app-icon-maskable-512.png",
