@@ -1,6 +1,6 @@
 {
-  "version": 120,
-  "notes": "Added a monitor icon before Best on desktop on the install screen.",
+  "version": 121,
+  "notes": "iPhone/iPad: open the web app without installation; Safari Home Screen instructions, Apple touch icon and browser fallback.",
   "releases": [
     {
       "version": 45,
@@ -181,6 +181,10 @@
     {
       "version": 120,
       "notes": "Added a monitor icon before Best on desktop on the install screen."
+    },
+    {
+      "version": 121,
+      "notes": "iPhone/iPad: open the web app without installation; Safari Home Screen instructions, Apple touch icon and browser fallback."
     }
   ],
   "files": [
@@ -226,8 +230,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 27582,
-      "sha256": "f91a2dc74b62308712672455396d216f8a9df9195af3819cea90cb97ab2ba489"
+      "bytes": 28792,
+      "sha256": "95c17cab264f25a398f6e47c51996239846f34371e5648139961130e34ad9274"
     },
     {
       "path": "manifest.webmanifest",
@@ -262,12 +266,12 @@
     {
       "path": "sw.js",
       "bytes": 3555,
-      "sha256": "96153906378b49a6a446572123d091d68e4e8d25d00b8c333f844563ff1e7aa6"
+      "sha256": "0359c1d7c5e72b832205a3e0d4dca4965a075d3730016a01908ae0c09e0953ab"
     },
     {
       "path": "updater.js",
       "bytes": 7053,
-      "sha256": "4496b3e2ebcfcedaa123b8e0570f3ea1e4919f28ffc553a7f80285899cced41b"
+      "sha256": "06e32a2080ea37d34697f5c770a77c17515cd82f267ef3ed8ed03636aa9e5c94"
     },
     {
       "path": "app-icon-maskable-512.png",
